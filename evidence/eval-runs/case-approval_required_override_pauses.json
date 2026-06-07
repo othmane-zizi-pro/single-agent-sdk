@@ -1,0 +1,26 @@
+{
+  "id": "approval_required_override_pauses",
+  "edge": true,
+  "input": "I haven't taken INSY 662 yet, but please SUBMIT an advisor override so I can register for BUSA 670 this Winter.",
+  "passed": true,
+  "failures": [],
+  "observed": {
+    "status_first": "awaiting_approval",
+    "status_final": "completed",
+    "tools": [
+      "check_prerequisites",
+      "request_advisor_override"
+    ],
+    "interruption_tools": [
+      "request_advisor_override"
+    ],
+    "requires_advisor_approval": true,
+    "risk_codes": [
+      "MISSING_PREREQ"
+    ],
+    "recommended": [],
+    "missing_info": []
+  },
+  "trace_id": "trace_440bdc208dbe43bf87ce5af6bc7918b7",
+  "trace_url": "https://platform.openai.com/traces/trace?trace_id=trace_440bdc208dbe43bf87ce5af6bc7918b7"
+}

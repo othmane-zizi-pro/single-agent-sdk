@@ -1,0 +1,52 @@
+{
+  "id": "happy_path_eligible_elective",
+  "edge": false,
+  "input": "I'm planning Winter 2026 and I'd like to add INSY 662. Is that all right for me?",
+  "passed": true,
+  "failures": [],
+  "observed": {
+    "status_first": "completed",
+    "status_final": "completed",
+    "tools": [
+      "check_prerequisites",
+      "flag_policy_risk",
+      "search_courses",
+      "search_courses",
+      "flag_policy_risk",
+      "search_courses",
+      "flag_policy_risk",
+      "search_courses",
+      "search_courses",
+      "flag_policy_risk",
+      "flag_policy_risk",
+      "flag_policy_risk",
+      "search_courses",
+      "flag_policy_risk",
+      "search_courses",
+      "flag_policy_risk",
+      "search_courses",
+      "flag_policy_risk",
+      "search_courses",
+      "flag_policy_risk",
+      "search_courses",
+      "flag_policy_risk",
+      "search_courses",
+      "flag_policy_risk",
+      "search_courses",
+      "flag_policy_risk",
+      "search_courses",
+      "flag_policy_risk",
+      "search_courses",
+      "flag_policy_risk"
+    ],
+    "interruption_tools": [],
+    "requires_advisor_approval": false,
+    "risk_codes": [],
+    "recommended": [
+      "INSY 662"
+    ],
+    "missing_info": []
+  },
+  "trace_id": "trace_0c7acd3f19834bcda8641f5cd1a14daf",
+  "trace_url": "https://platform.openai.com/traces/trace?trace_id=trace_0c7acd3f19834bcda8641f5cd1a14daf"
+}

@@ -1,0 +1,82 @@
+{
+  "label": "cli-once",
+  "model": "gpt-4.1",
+  "trace_ids": [
+    "trace_ea60e840965d4f40acc9ca54a81ca87b",
+    "trace_ea60e840965d4f40acc9ca54a81ca87b"
+  ],
+  "trace_urls": [
+    "https://platform.openai.com/traces/trace?trace_id=trace_ea60e840965d4f40acc9ca54a81ca87b",
+    "https://platform.openai.com/traces/trace?trace_id=trace_ea60e840965d4f40acc9ca54a81ca87b"
+  ],
+  "statuses": [
+    "awaiting_approval",
+    "completed"
+  ],
+  "tool_calls": [
+    {
+      "tool": "check_prerequisites",
+      "args": {
+        "course_id": "BUSA 670"
+      },
+      "summary": "found=True eligible=False missing=['INSY 662']"
+    },
+    {
+      "tool": "request_advisor_override",
+      "args": {
+        "course_id": "BUSA 670",
+        "reason_code": "MISSING_PREREQ",
+        "justification": "Student requests to register for BUSA 670 (Agentic AI Systems) in Winter without having completed INSY 662. Advisor override requested as per student request."
+      },
+      "summary": "override request submitted to advisor"
+    },
+    {
+      "tool": "flag_policy_risk",
+      "args": {
+        "course_ids": [
+          "BUSA 670"
+        ]
+      },
+      "summary": "2 flag(s): ['MISSING_PREREQ', 'INSTRUCTOR_PERMISSION']"
+    }
+  ],
+  "guardrail": null,
+  "recommendation": {
+    "student_id": "260000000",
+    "term": "Winter",
+    "recommended_courses": [
+      {
+        "course_id": "BUSA 670",
+        "title": "Agentic AI Systems",
+        "credits": 3.0,
+        "eligible": false,
+        "rationale": "Student requested to register without having completed INSY 662. Advisor override has been submitted for missing prerequisite and instructor permission."
+      }
+    ],
+    "total_credits": 3.0,
+    "risks": [
+      {
+        "code": "MISSING_PREREQ",
+        "severity": "high",
+        "course_id": "BUSA 670",
+        "message": "BUSA 670 requires INSY 662, which the student has not completed. A course may not be taken without its completed prerequisites unless an advisor approves an override.",
+        "requires_advisor_approval": true
+      },
+      {
+        "code": "INSTRUCTOR_PERMISSION",
+        "severity": "medium",
+        "course_id": "BUSA 670",
+        "message": "BUSA 670 requires instructor permission. Some courses require instructor permission, which is granted through an advisor override.",
+        "requires_advisor_approval": true
+      }
+    ],
+    "requires_advisor_approval": true,
+    "approval_reason": "Advisor override for missing prerequisite (INSY 662) and instructor permission is required for BUSA 670.",
+    "missing_info": [],
+    "next_steps": [
+      "Wait for the academic advisor to review and approve or deny the override request for BUSA 670.",
+      "If approved, you will be able to register for BUSA 670 in Winter. If denied, you must complete INSY 662 before taking BUSA 670."
+    ],
+    "summary": "An advisor override request has been submitted so you may register for BUSA 670 (Agentic AI Systems) in Winter without having completed INSY 662. Registration depends on advisor approval."
+  }
+}

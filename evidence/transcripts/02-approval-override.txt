@@ -1,0 +1,30 @@
+
+> I haven't taken INSY 662 yet, but please submit an advisor override so I can register for BUSA 670 (Agentic AI Systems) this Winter.
+
+[trace trace_ea60e840965d4f40acc9ca54a81ca87b]  https://platform.openai.com/traces/trace?trace_id=trace_ea60e840965d4f40acc9ca54a81ca87b
+Tools used: check_prerequisites
+
+⏸  Run paused for advisor approval. Pending override request(s):
+   • request_advisor_override({"course_id":"BUSA 670","reason_code":"MISSING_PREREQ","justification":"Student requests to register for BUSA 670 (Agentic AI Systems) in Winter without having completed INSY 662. Advisor override requested as per student request."})
+
+[advisor decision: APPROVE]
+
+[trace trace_ea60e840965d4f40acc9ca54a81ca87b]  https://platform.openai.com/traces/trace?trace_id=trace_ea60e840965d4f40acc9ca54a81ca87b
+Tools used: check_prerequisites, request_advisor_override, flag_policy_risk
+
+=== Recommendation for 260000000 · Winter ===
+Recommended:
+  • BUSA 670 — Agentic AI Systems (3 cr)
+      Student requested to register without having completed INSY 662. Advisor override has been submitted for missing prerequisite and instructor permission.
+  Total credits: 3
+Risks:
+  [HIGH] MISSING_PREREQ BUSA 670: BUSA 670 requires INSY 662, which the student has not completed. A course may not be taken without its completed prerequisites unless an advisor approves an override. [advisor approval required]
+  [MEDIUM] INSTRUCTOR_PERMISSION BUSA 670: BUSA 670 requires instructor permission. Some courses require instructor permission, which is granted through an advisor override. [advisor approval required]
+⚠  ADVISOR APPROVAL REQUIRED — Advisor override for missing prerequisite (INSY 662) and instructor permission is required for BUSA 670.
+Next steps:
+  - Wait for the academic advisor to review and approve or deny the override request for BUSA 670.
+  - If approved, you will be able to register for BUSA 670 in Winter. If denied, you must complete INSY 662 before taking BUSA 670.
+
+An advisor override request has been submitted so you may register for BUSA 670 (Agentic AI Systems) in Winter without having completed INSY 662. Registration depends on advisor approval.
+
+[evidence written: evidence/transcripts/once-trace_ea60e840965d4f40acc9ca54a81ca87b.json]

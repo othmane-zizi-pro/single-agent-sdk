@@ -1,0 +1,11 @@
+{
+  "student_id": "260000000",
+  "name": "Othmane Zizi",
+  "program": "MMA (Master of Management in Analytics), Desautels Faculty of Management, McGill",
+  "planning_term": "Winter 2026",
+  "completed_courses": ["INSY 661", "MGSC 661", "ORGB 671", "ACCT 604"],
+  "gpa": 3.4,
+  "credits_completed": 9.0,
+  "standard_max_credits_per_term": 15.0,
+  "interests": ["AI", "analytics", "optimization"]
+}

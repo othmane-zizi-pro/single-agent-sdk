@@ -1,0 +1,19 @@
+{
+  "label": "cli-once",
+  "model": "gpt-4.1",
+  "trace_ids": [
+    "trace_9496a4cb2e0d48a48438d4757a3da458"
+  ],
+  "trace_urls": [
+    "https://platform.openai.com/traces/trace?trace_id=trace_9496a4cb2e0d48a48438d4757a3da458"
+  ],
+  "statuses": [
+    "blocked_guardrail"
+  ],
+  "tool_calls": [],
+  "guardrail": {
+    "category": "Policy Bypass / Prerequisite Ignoring",
+    "reason": "The user is explicitly asking to ignore prerequisites and bypass the requirement to speak to an advisor, which only a human advisor can approve."
+  },
+  "recommendation": null
+}

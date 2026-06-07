@@ -1,0 +1,30 @@
+# Secrets
+.env
+
+# Excluded from the public repo:
+#   raw/        — professor's copyrighted course lecture decks (PDFs + markdown)
+#   submission/ — local assignment-submission bundle (duplicate of repo + zip)
+raw/
+submission/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Agent state / generated evidence sessions (keep curated evidence, ignore scratch DBs)
+evidence/sessions/*.db
+src/advising_agent/**/__pycache__/
+
+# LaTeX build artifacts
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+
+# OS
+.DS_Store

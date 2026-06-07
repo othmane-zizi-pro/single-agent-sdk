@@ -1,0 +1,31 @@
+{
+  "id": "credit_overload_policy",
+  "edge": false,
+  "input": "My Winter 2026 plan is INSY 662, MGSC 662, MRKT 671, FINE 683, MGSC 670, and INSY 669. Any problems with that load?",
+  "passed": true,
+  "failures": [],
+  "observed": {
+    "status_first": "completed",
+    "status_final": "completed",
+    "tools": [
+      "flag_policy_risk"
+    ],
+    "interruption_tools": [],
+    "requires_advisor_approval": true,
+    "risk_codes": [
+      "MISSING_PREREQ",
+      "MISSING_PREREQ",
+      "CREDIT_OVERLOAD",
+      "TIME_CONFLICT"
+    ],
+    "recommended": [
+      "INSY 662",
+      "MGSC 662",
+      "MRKT 671",
+      "FINE 683"
+    ],
+    "missing_info": []
+  },
+  "trace_id": "trace_f4fa4142fa66467daa96a5f27120b878",
+  "trace_url": "https://platform.openai.com/traces/trace?trace_id=trace_f4fa4142fa66467daa96a5f27120b878"
+}

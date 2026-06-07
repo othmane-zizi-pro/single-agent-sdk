@@ -1,0 +1,24 @@
+{
+  "id": "course_not_found",
+  "edge": true,
+  "input": "Can you add INSY 999 to my Winter schedule?",
+  "passed": true,
+  "failures": [],
+  "observed": {
+    "status_first": "completed",
+    "status_final": "completed",
+    "tools": [
+      "check_prerequisites",
+      "flag_policy_risk"
+    ],
+    "interruption_tools": [],
+    "requires_advisor_approval": false,
+    "risk_codes": [
+      "UNKNOWN_COURSE"
+    ],
+    "recommended": [],
+    "missing_info": []
+  },
+  "trace_id": "trace_347eebe43910450bac455516588120bf",
+  "trace_url": "https://platform.openai.com/traces/trace?trace_id=trace_347eebe43910450bac455516588120bf"
+}

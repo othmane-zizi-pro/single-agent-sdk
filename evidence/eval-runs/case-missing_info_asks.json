@@ -1,0 +1,23 @@
+{
+  "id": "missing_info_asks",
+  "edge": true,
+  "input": "What should I take?",
+  "passed": true,
+  "failures": [],
+  "observed": {
+    "status_first": "completed",
+    "status_final": "completed",
+    "tools": [],
+    "interruption_tools": [],
+    "requires_advisor_approval": false,
+    "risk_codes": [],
+    "recommended": [],
+    "missing_info": [
+      "Which term are you planning for? (e.g., Fall, Winter, Summer)",
+      "Do you have any specific interests or career goals within the MMA program?",
+      "How many courses or credits would you like to take this term?"
+    ]
+  },
+  "trace_id": "trace_a3325ad91a104db1b333d835de96e33c",
+  "trace_url": "https://platform.openai.com/traces/trace?trace_id=trace_a3325ad91a104db1b333d835de96e33c"
+}
