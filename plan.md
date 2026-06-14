@@ -28,12 +28,23 @@ The agent is the policy **plus** the framing, the baseline it must beat, the enf
 envelope, the evaluation that proves it, and the deploy/shadow/reject call.
 
 ### 0.2 What to do next
-➡️ **Start Milestone M2 (Baselines)** in §13/§3. Implement `src/inventory_rl/baselines.py`:
-`RandomPolicy` (orders ~Uniform(action_menu)) and `SSPolicy` (inventory position `IP=on_hand+pipeline`;
-if `IP≤s` order up to `S` snapped *down* to the menu, else 0), plus `tune_ss()` grid-searching
-`s∈{0..I_max}, S∈{s..I_max}` on the **training seeds** by mean episodic profit (expect `S*≈27`).
-Provide a uniform `act(obs)->order_qty` interface so `evaluate.py` (M4) can consume any policy.
-Acceptance: tuned (s,S) beats random by a wide margin.
+➡️ **Start Milestone M3 (Tabular Q-learning — headline)** in §13/§4. Implement
+`src/inventory_rl/q_learning.py`: a `(11,9,9)` zero-init Q-table, ε-greedy with linear decay
+(`1.0→0.05` over 80% of `q_episodes=20_000`), Bellman backup (`α=0.10, γ=0.99`, no bootstrap on
+the terminal step), a greedy `QLearningPolicy` with the uniform `act(obs)->order_qty` interface,
+and save/load of `artifacts/qtable.npy` + `artifacts/qlearn_train_log.csv` (per-episode
+mean/std/min/max return + ε). Acceptance: training converges and greedy Q-learning **matches or
+beats tuned (s,S)** on mean held-out profit; runtime < 1 min.
+
+> **M2 done (baselines).** `baselines.py` = `RandomPolicy`, `SSPolicy` (IP=on_hand+pipeline; order
+> up to S snapped *down* to menu), `rollout_profits()` (real-sim, reused by M4), and `tune_ss()`
+> (vectorized common-random-numbers grid search, **0.80s**). `tests/test_baselines.py` =
+> **9 tests** incl. a vectorized-vs-real-sim equivalence check (bit-for-bit).
+> **Tuned result: (s\*,S\*) = (22, 33)**, beating random by **~960 profit** on held-out eval seeds.
+> NB: `S*=33`, not the newsvendor heuristic's ~27 — the fixed order cost `K=10` makes the optimal
+> (s,S) **batch** orders (let IP drift to s=22, refill to a higher S=33 to amortize K). This is
+> economically correct (equivalence test rules out a sim bug) and is a clean talking point for the
+> M7 memo. The **tuned (s,S) is the strong baseline the Q-learning agent must match or beat.**
 
 > **M1 done (simulator + tests).** `env.py` implements §2.4 canonical step order (lost-sales,
 > seasonal Poisson, enforced clamp); `discretize.py` bins to the (11,9,9) Q-table shape (§2.1).
@@ -50,7 +61,7 @@ Acceptance: tuned (s,S) beats random by a wide margin.
 |---|---|---|
 | M0 | Repo scaffold + config + deps (uv) | ✅ done |
 | M1 | `InventorySim` core simulator + unit tests | ✅ done |
-| M2 | Baselines: random + tuned (s,S) | ⬜ not started |
+| M2 | Baselines: random + tuned (s,S) | ✅ done |
 | M3 | **Tabular Q-learning (headline)** | ⬜ not started |
 | M4 | Evaluation harness + 4 plots | ⬜ not started |
 | M5 | PPO stretch + **saved artifact** | ⬜ not started |
