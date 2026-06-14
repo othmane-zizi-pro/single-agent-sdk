@@ -28,23 +28,28 @@ The agent is the policy **plus** the framing, the baseline it must beat, the enf
 envelope, the evaluation that proves it, and the deploy/shadow/reject call.
 
 ### 0.2 What to do next
-➡️ **Start Milestone M1 (`InventorySim` core simulator + unit tests)** in §13. Build the
-framework-free simulator (`src/inventory_rl/env.py`) to the canonical step order in §2.4 and the
-lost-sales dynamics in §2.5, plus `discretize.py` (§2.1), and make `tests/test_env.py` green
-(reward math, capacity clamp, lost-sales, determinism, horizon). The headline result (Q-learning,
-M1→M4) must work *before* the PPO stretch (M5) is attempted — "simplest algorithm first"
-[SU "Researcher"].
+➡️ **Start Milestone M2 (Baselines)** in §13/§3. Implement `src/inventory_rl/baselines.py`:
+`RandomPolicy` (orders ~Uniform(action_menu)) and `SSPolicy` (inventory position `IP=on_hand+pipeline`;
+if `IP≤s` order up to `S` snapped *down* to the menu, else 0), plus `tune_ss()` grid-searching
+`s∈{0..I_max}, S∈{s..I_max}` on the **training seeds** by mean episodic profit (expect `S*≈27`).
+Provide a uniform `act(obs)->order_qty` interface so `evaluate.py` (M4) can consume any policy.
+Acceptance: tuned (s,S) beats random by a wide margin.
 
+> **M1 done (simulator + tests).** `env.py` implements §2.4 canonical step order (lost-sales,
+> seasonal Poisson, enforced clamp); `discretize.py` bins to the (11,9,9) Q-table shape (§2.1).
+> `tests/test_env.py` = **13 tests green in 0.10s** covering all five DoD items (hand-computed
+> reward, capacity clamp, lost-sales, determinism, horizon) + seasonality range, L=2 delay, and
+> discretization round-trips. `Observation(on_hand, pipeline, t)` is the raw policy interface.
+>
 > **M0 done (scaffold).** `uv sync --extra dev` installs cleanly on pinned Python 3.12
-> (`.python-version`); `inventory_rl` imports; `Config` verified against §2.7 (9 actions, frozen,
-> train/eval seeds disjoint); `figures/ artifacts/ results/` exist; old advising code removed.
-> A placeholder `README.md` exists so the editable package builds — M7 replaces it with the full one.
+> (`.python-version`); `inventory_rl` imports; `Config` verified against §2.7; output dirs exist;
+> old advising code removed. Placeholder `README.md` exists so the package builds (full one is M7).
 
 ### 0.3 Milestone status (update these markers as work completes)
 | # | Milestone | Status |
 |---|---|---|
 | M0 | Repo scaffold + config + deps (uv) | ✅ done |
-| M1 | `InventorySim` core simulator + unit tests | ⬜ not started |
+| M1 | `InventorySim` core simulator + unit tests | ✅ done |
 | M2 | Baselines: random + tuned (s,S) | ⬜ not started |
 | M3 | **Tabular Q-learning (headline)** | ⬜ not started |
 | M4 | Evaluation harness + 4 plots | ⬜ not started |
