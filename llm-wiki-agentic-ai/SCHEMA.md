@@ -26,7 +26,9 @@ design decisions can be **grounded in and defended from course concepts**.
 - **Source citations:** cite a deck + slide range with a short code, e.g. `[SDK 124–126]`.
   Codes: `SDK` = openai-agents-sdk · `Intro` = intro-to-agentic-ai · `Harness` =
   openai-harness-engineering · `MAS` = multi-agent-systems · `DRL` =
-  deep-reinforcement-learning. Slide numbers are the `n/total` markers in the converted md.
+  deep-reinforcement-learning · `SU` = spinning-up-deep-rl. Slide numbers are the `n/total`
+  markers in the converted md. `SU` is documentation, not slides — cite by **section
+  number** (`[SU §7.2.5]`) or chapter name (`[SU "Researcher"]`).
 - **Frontmatter:** each page starts with YAML `tags` + `updated` for Obsidian Dataview.
 - **One idea per concept page.** Keep pages short and linked rather than long and isolated.
 

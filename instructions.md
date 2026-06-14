@@ -1,53 +1,65 @@
-Build a small but real single-agent system using the OpenAI Agents SDK. The system should help a student make a decision in a domain you already understand well: course advising at McGill.
+Sequential decision agent · RL / DRL - DueJun 14, 2026 11:59 PM
+Summer 2026 - MGSC-697-075 - Adv Topics in Mgmt Science 3
+Train and evaluate a sequential decision agent on a small business simulator. The default domain is retail inventory replenishment or dynamic pricing; a similar small environment of your choosing is fine if you check with us first.
 
-You construct the small fixtures yourself: a fake course catalog, a prerequisite table, a student profile, and a few policy rules. Keep them small; about ten courses is plenty. The point is to scope the world the agent operates in, not to model McGill. The agent then uses those fixtures to help a student choose courses, surface risks, and decide when human advisor approval is required.
+This is not a compute contest. Most of the grade is in how cleanly you frame the decision, design the reward, evaluate the result, and reason about what could go wrong in production.
 
-Scope
+Two paths, equal value
 
-One agent. No multi-agent system. No production deployment. No broad autonomous side effects. The point is to do one agent well.
+Path
 
-What to build
+What it looks like
 
-Agent implementation — Python or TypeScript Agents SDK app.
-At least 2 typed tools — for example search_courses, check_prerequisites, or flag_policy_risk.
-Structured output — a typed recommendation object the rest of your code could consume.
-One guardrail or escalation rule — explicit, blocking, named.
-A clear state strategy — what is stored, what is passed, what is recomputed.
-At least 5 eval cases — including at least 2 edge or failure cases.
-Evidence packet — traces, logs, screenshots, run transcripts.
-Reflection — 1–2 pages: what failed, what improved, what is still risky.
+Core
+
+Contextual bandit, tabular Q-learning, or a small custom MDP
+
+Stretch
+
+DQN or PPO using Gymnasium / Stable-Baselines3
+
+Either path can earn full marks. Pick the one that lets you do the thinking well — not the one that looks more impressive on a slide.
+
+What to submit
+
+A working code project with a great README.md — same standard as Assignment 1. See What we expect in your code and README.
+Problem framing — state, action, reward, transition, horizon.
+A baseline — random, rule-based, or a simple heuristic policy.
+A learning agent — Q-learning, bandit, DQN, PPO, or equivalent.
+Evaluation against the baseline — not just final score, behavior on edge episodes too.
+Plots — reward curve, performance comparison, or policy behavior.
+Failure analysis — reward hacking, unsafe behavior, instability, overfitting.
+Business memo (1–2 pages) — should this be deployed, shadowed, or rejected? Argue it.
 How you will be graded — 25 points
 
 Category
 
 Points
 
-Agent design and use-case clarity
+MDP and reward design
+
+5
+
+Implementation and reproducibility
+
+5
+
+Evaluation against baseline
+
+5
+
+Correct use of RL / DRL concepts
 
 4
 
-Correct SDK use — tools, structured output
-
-5
-
-Guardrails, approval logic, state strategy
-
-5
-
-Eval cases and trace / evidence quality
-
-5
-
-README, reproducibility, usability
+Safety, reward hacking, governance
 
 3
 
-Reflection and failure analysis
+Business communication
 
 3
 
-Four things to know
+Compute limit
 
-Every assignment is a code project. You ship a working repo with a great README.md — slide decks alone are not a passing submission.
-
-We grade behavior over polish: a working agent with sloppy slides will outscore a polished slide deck with no working code. AI assistance is allowed and expected, but you own the design, and you must be able to defend any decision in a one-minute review. Bring failures to class. The rubrics reward honest failure analysis, not the illusion that everything worked the first time.
+Training should run in under 10–15 minutes on a normal laptop. If you reach for something heavier, submit a saved run artifact so the grader does not have to retrain it.

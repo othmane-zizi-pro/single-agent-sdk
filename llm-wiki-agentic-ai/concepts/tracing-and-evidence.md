@@ -32,4 +32,11 @@ it, you cannot govern it."
   tools/approvals) + raw outputs.
 - persisted `CourseRecommendation` JSON per run.
 
-Related: [[evals]] · [[runner-and-state]] · [[human-approval]]
+## "Measure everything" in RL [SU "Researcher"]
+The RL analog of tracing: instrument the learning process — mean/std/min/max of returns,
+episode lengths, value-function estimates, losses, and exploration params (policy entropy,
+ε). "You can't tell it's broken if you can't see it breaking." Broken RL **fails silently**,
+so the reward curve and these stats *are* the trace. See [[spinning-up-deep-rl]].
+
+Related: [[evals]] · [[runner-and-state]] · [[human-approval]] · [[reinforcement-learning]] ·
+[[spinning-up-deep-rl]]

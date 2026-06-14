@@ -40,4 +40,12 @@ happy-path eligible · missing-prereq flagged · **override pauses (edge)** · c
 Two modes: **live** (real API + trace ids) and **logic** (offline unit tests of the
 deterministic tool/policy functions — the [DRL 150]/[Harness 114] dry-run idea).
 
-Related: [[structured-output]] · [[tracing-and-evidence]] · [[human-approval]]
+## Rigorous evaluation in RL [SU "Researcher" §10.4]
+For the RL/DRL assignment, "grade the path" extends to **honest comparison**: beat the
+*strongest* baseline, **tune the baseline as hard as the agent** (never handicap it), run
+**≥3 (ideally 10+) random seeds** because deep RL is brittle to seed, **precommit** to final
+runs (weak preregistration), and run **ablations** to attribute credit. See
+[[spinning-up-deep-rl]].
+
+Related: [[structured-output]] · [[tracing-and-evidence]] · [[human-approval]] ·
+[[reinforcement-learning]] · [[spinning-up-deep-rl]]

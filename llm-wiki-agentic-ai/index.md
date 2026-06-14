@@ -11,8 +11,8 @@ Content catalog of the course context graph. Start here, then drill in. Navigati
 ## Synthesis
 | page | what it gives you |
 |---|---|
-| [[synthesis/overview]] | the single thesis across all five decks + concept graph |
-| [[synthesis/assignment-mapping]] | every `instructions.md` requirement → concept → our design decision |
+| [[synthesis/overview]] | the thesis for the RL/DRL assignment ("the MDP design beats the algorithm") + concept graph |
+| [[synthesis/assignment-mapping]] | every `instructions.md` requirement → concept → our design (retail inventory · Q-learning + DQN/PPO stretch) |
 
 ## Sources (one per deck)
 | page | deck | code |
@@ -22,6 +22,15 @@ Content catalog of the course context graph. Start here, then drill in. Navigati
 | [[sources/harness-engineering]] | Harness Engineering | `Harness` |
 | [[sources/multi-agent-systems]] | Building Multi-Agent Systems | `MAS` |
 | [[sources/deep-rl-for-agentic-ai]] | Deep RL for Agentic AI | `DRL` |
+| [[sources/spinning-up-deep-rl]] | OpenAI Spinning Up in Deep RL (impl-grade reference; **core for the RL/DRL assignment**) | `SU` |
+
+> **Two assignments, one wiki.** The current `../instructions.md` is the **RL/DRL** assignment
+> — its core concepts are [[concepts/reinforcement-learning]], [[concepts/agentic-foundations]],
+> [[concepts/evals]], [[concepts/tracing-and-evidence]], [[concepts/autonomy-and-risk]] (+ the
+> [[sources/spinning-up-deep-rl|SU]]/[[sources/deep-rl-for-agentic-ai|DRL]] sources). The tables
+> below labelled "directly used by our agent" describe the **previous** course-advising build
+> (kept for reference); their governance ideas ([[concepts/guardrails]], [[concepts/human-approval]])
+> still apply to deploying a learned policy.
 
 ## Concepts — core (directly used by our agent)
 | page | one-liner |
@@ -43,8 +52,8 @@ Content catalog of the course context graph. Start here, then drill in. Navigati
 | [[concepts/agentic-foundations]] | perceive-reason-act-learn; workflow vs agent; the 8-item checklist |
 | [[concepts/autonomy-and-risk]] | the autonomy ladder; risk levels; stop rules |
 | [[concepts/cognitive-frameworks]] | BDI/OODA/ReAct/Reflection/ToT/ReWOO |
-| [[concepts/reinforcement-learning]] | MDP/Bellman; algorithm families; RLHF; reward hacking |
+| [[concepts/reinforcement-learning]] | MDP/Bellman; policy-grad vs Q-learning; PPO/DQN; rigor playbook (now **core**) |
 | [[concepts/multi-agent-coordination]] | topologies/coordination/A2A+MCP; why we skip it |
 
-**Stats:** 5 sources · 15 concepts · 2 synthesis · 22 content pages. Raw decks:
-`../raw/converted-md/` (5).
+**Stats:** 6 sources · 15 concepts · 2 synthesis · 23 content pages. Raw decks:
+`../raw/converted-md/` (6).
