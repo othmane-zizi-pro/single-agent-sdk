@@ -29,3 +29,6 @@ packages = ["src/inventory_rl"]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+markers = [
+    "slow: trains a full multi-seed Q-learning run (~16 s); deselect with -m 'not slow'",
+]
