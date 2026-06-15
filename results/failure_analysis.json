@@ -1,0 +1,154 @@
+{
+  "reward_hacking": {
+    "0.25": {
+      "profit": 1671.232,
+      "service": 0.9145073967492774,
+      "mean_on_hand": 6.114076923076924,
+      "stockout_freq": 0.18984615384615383
+    },
+    "1.0": {
+      "profit": 1637.824,
+      "service": 0.9145073967492774,
+      "mean_on_hand": 6.114076923076924,
+      "stockout_freq": 0.18984615384615383
+    },
+    "4.0": {
+      "profit": 1556.8960000000002,
+      "service": 0.9684466933092775,
+      "mean_on_hand": 8.557846153846153,
+      "stockout_freq": 0.0883076923076923
+    },
+    "8.0": {
+      "profit": 1488.032,
+      "service": 0.9746420919895028,
+      "mean_on_hand": 9.674,
+      "stockout_freq": 0.07061538461538461
+    },
+    "16.0": {
+      "profit": 1401.3200000000002,
+      "service": 0.9809619275966716,
+      "mean_on_hand": 10.130153846153847,
+      "stockout_freq": 0.056999999999999995
+    }
+  },
+  "unsafe_behavior": {
+    "actions_tested": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40
+    ],
+    "all_clamped_at_full_stock": true,
+    "non_negativity_enforced": true,
+    "passed": true,
+    "note": "enforced in env.step, not learned [DRL 153]"
+  },
+  "instability": {
+    "converged": {
+      "mean": 1419.152,
+      "std": 22.225221228745237,
+      "per_seed": [
+        1437.588,
+        1387.888,
+        1431.98
+      ]
+    },
+    "constant_alpha": {
+      "0.1": {
+        "mean": 1035.7213333333334,
+        "std": 53.77256146235009,
+        "per_seed": [
+          965.248,
+          1095.704,
+          1046.212
+        ]
+      },
+      "0.5": {
+        "mean": 1127.2359999999999,
+        "std": 83.88983690531293,
+        "per_seed": [
+          1239.508,
+          1104.304,
+          1037.896
+        ]
+      },
+      "0.9": {
+        "mean": 962.612,
+        "std": 99.53280726808954,
+        "per_seed": [
+          1103.312,
+          888.684,
+          895.84
+        ]
+      }
+    },
+    "gamma_1.0": {
+      "mean": 1426.6986666666664,
+      "std": 33.8242077151196,
+      "per_seed": [
+        1470.32,
+        1387.888,
+        1421.888
+      ]
+    },
+    "summary": {
+      "converged_mean": 1419.152,
+      "worst_constant_alpha_mean": 962.612,
+      "profit_drop": 456.5400000000001,
+      "ppo_mitigation": "clipped surrogate / trust region [SU \u00a716]; stable reference = artifacts/ppo_train_log.csv"
+    }
+  },
+  "overfitting": {
+    "generalization_gap": {
+      "Q-learning": {
+        "train": 1448.6466666666668,
+        "eval": 1439.09,
+        "gap": 9.556666666666843
+      },
+      "binned (s,S)": {
+        "train": 1498.2033333333334,
+        "eval": 1490.612,
+        "gap": 7.591333333333296
+      }
+    },
+    "regime_shift_edges": {
+      "demand_spike": {
+        "q_profit": 1002.0,
+        "binned_ss_profit": 1143.0,
+        "q_minus_ss": -141.0
+      },
+      "demand_drought": {
+        "q_profit": 1226.0,
+        "binned_ss_profit": 1177.0,
+        "q_minus_ss": 49.0
+      },
+      "high_holding": {
+        "q_profit": -78.0,
+        "binned_ss_profit": -94.0,
+        "q_minus_ss": 16.0
+      },
+      "high_stockout": {
+        "q_profit": 1314.0,
+        "binned_ss_profit": 1642.0,
+        "q_minus_ss": -328.0
+      },
+      "lead_time_shock": {
+        "q_profit": 1347.0,
+        "binned_ss_profit": 1387.0,
+        "q_minus_ss": -40.0
+      }
+    },
+    "summary": {
+      "q_train": 1448.6466666666668,
+      "q_eval": 1439.09,
+      "q_gap": 9.556666666666843,
+      "worst_regime_edge": "high_stockout",
+      "worst_regime_q_minus_ss": -328.0
+    }
+  }
+}

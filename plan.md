@@ -28,11 +28,50 @@ The agent is the policy **plus** the framing, the baseline it must beat, the enf
 envelope, the evaluation that proves it, and the deploy/shadow/reject call.
 
 ### 0.2 What to do next
-➡️ **Start Milestone M6 (Failure analysis — experiments + writeup)** in §11/§13. The §6.4
-`b/h` reward sweep + `reward_tradeoff.png` (reward-hacking trade-off), the instability + overfit
-ablations, and the enforced-clamp safety test must back the §11 table with results — every failure
-mode *demonstrated*, not just asserted. (M0–M5 are all ✅; the headline Q-learning and the PPO
-stretch + saved artifact are done — see the done-notes below.)
+➡️ **Start Milestone M7 (README + LaTeX→PDF business memo)** in §12/§13 — the final milestone.
+Write the Assignment-1-standard `README.md` (problem framing §2, how-to-run §9, results with the
+four required figures embedded + the two M6 optional figures, the §11 failure analysis citing
+`results/failure_analysis.md`, repro) and the 1–2 pp `report/report.tex` → `report.pdf` (tectonic)
+arguing **shadow → staged → autonomous** from the evidence. All of M0–M6 are ✅: simulator,
+baselines, headline Q-learning, PPO stretch + saved artifact, the full evaluation harness + 6
+figures, and the failure analysis backed by results — see the done-notes below.
+
+> **M6 done (failure analysis — experiments + writeup).** All four `instructions.md` modes are
+> **demonstrated with results** (not asserted), as new functions in `evaluate.py` + new figures in
+> `plots.py`, persisted to `results/failure_analysis.{json,md}` and folded into both the
+> `run_full_evaluation` driver and a standalone `run_failure_analysis` driver. **Headline numbers:**
+> - **Reward hacking** — `reward_bh_sweep` re-tunes (s,S) per reward spec; service rises **0.915 →
+>   0.981** and mean on-hand climbs **6.1 → 10.1** as **b/h 0.25 → 16** (the proxy-hacking signature:
+>   buy service by hoarding); the b/h=0.25 (`h ≫ b`) end holds the least stock at the lowest service /
+>   highest stockout freq (0.19) — the *starvation* dual. New optional figure `figures/reward_tradeoff.png`
+>   (§7 #6, twin-axis service + on-hand vs b/h, log-x, shaded starve region).
+> - **Unsafe behavior** — `clamp_safety_check` evidence record: the enforced clamp floors the placed
+>   order to **0 for all 9 menu actions** at full stock (on-hand AND pipeline saturated) + non-negativity
+>   on a negative request; `passed=True`. *Enforced, not learned* `[DRL 153]`. (Mirrors the green
+>   `tests/test_env.py` clamp tests; strengthened with a full-pipeline variant in the new test file.)
+> - **Instability** — `run_instability_ablation` trains Q-learning on **3 seeds** with **large
+>   constant α** (decay off, α ∈ {0.1,0.5,0.9}) and **γ=1.0** vs the converged config: converged
+>   held-out profit **1419 (±22)** vs worst constant-α (α=0.9) **963 (±100)** — a **~457 profit drop
+>   (≈32%)** with a much wider per-seed band (the "≥3 seeds expose variance" point). γ=1.0 stays stable
+>   here (≈1427) with α-decay on — reported honestly; the dominant instability driver is the large
+>   constant α. PPO instability handled by *citation* (clipped-surrogate trust region `[SU §16]`,
+>   committed `ppo_train_log.csv` as the stable reference) — no high-LR retrain, to keep M6 fast.
+> - **Overfitting** — `run_overfit_analysis`: Q-learning train **1449** vs held-out **1439** ⇒
+>   **generalization gap ≈ 10 (< 1%)** — it generalizes across unseen demand *seeds* (good, reported
+>   straight). But under **regime shift** it degrades: at the `high_stockout` (b×3) edge it never trained
+>   on, Q falls **−328 profit** vs the binned (s,S) — overfit to the *default* b/h regime. Edge view in
+>   the new optional figure `figures/edge_episodes.png` (§7 #5, grouped profit/service bars per policy).
+>
+> **The §11 table is fully backed** by these numbers in `results/failure_analysis.md` (+ the
+> three-way decide split + full b/h sweep table), grounded with the §16 citations. **Runtime:** the
+> failure-analysis experiments run in **~35 s** (reward sweep ~4 s, instability ~25 s, overfit ~6 s,
+> clamp instant) — well under the M6 < 3 min budget; the full `run_full_evaluation` (metrics +
+> ablations + edges + failure analysis) is ~88 s. **Tests:** `tests/test_failure_analysis.py` adds
+> **9 tests** (8 non-slow incl. reward/edge plot render checks + clamp evidence + overfit triple, 1
+> slow instability) — **55 non-slow tests green in ~26 s** (was 47); **58 total** incl. slow in ~108 s.
+> **No decision/blocker** — every mode
+> demonstrated to spec; the only honest caveats (γ=1.0 stable here, tiny seed-generalization gap) are
+> reported as findings, which is the point.
 
 > **M4 done (evaluation harness + 4 plots).** `evaluate.py` = §6.1 metrics (profit, service,
 > stockout-freq, mean on-hand, order-freq, reward decomposition) reported mean±std across the
@@ -170,7 +209,7 @@ stretch + saved artifact are done — see the done-notes below.)
 | M3 | **Tabular Q-learning (headline)** | ✅ done |
 | M4 | Evaluation harness + 4 plots | ✅ done |
 | M5 | PPO stretch + **saved artifact** | ✅ done |
-| M6 | Failure analysis (experiments + writeup) | ⬜ not started |
+| M6 | Failure analysis (experiments + writeup) | ✅ done |
 | M7 | README + LaTeX→PDF business memo | ⬜ not started |
 
 Marker legend: ⬜ not started · 🟡 in progress · ✅ done (with acceptance criteria met).
@@ -426,8 +465,10 @@ Written to `figures/` as PNG (150 dpi). All seeded, regenerable from saved artif
    the learned Q-table; visually compare to the (s,S) base-stock band.
 4. **`trajectory.png`** — one episode: overlay on-hand, order, demand, stockouts over `t` for each
    policy. Behavioral comparison.
-5. *(optional)* **`edge_episodes.png`** — grouped bars of profit/service on the §6.3 edges.
-6. *(optional)* **`reward_tradeoff.png`** — service level vs profit as `b/h` varies.
+5. *(optional, **done M6**)* **`edge_episodes.png`** — grouped bars of profit + service per policy
+   across the five §6.3 edges (the regime-shift / overfitting view).
+6. *(optional, **done M6**)* **`reward_tradeoff.png`** — twin-axis service level + mean on-hand vs
+   `b/h` (log-x), shading the `h≫b` starvation regime: the reward-hacking trade-off.
 
 ---
 
@@ -583,7 +624,8 @@ and regenerates every artifact, metric, and figure.
 - [ ] **Learning agent** (tabular Q-learning + PPO stretch) — §4, §5, M3, M5
 - [ ] **Evaluation vs baseline** + edge episodes — §6, M4
 - [ ] **Plots** (learning curve, baseline-vs-agent, policy heatmap, trajectory) — §7, M4
-- [ ] **Failure analysis** (reward hacking, unsafe, instability, overfitting) — §11, M6
+- [x] **Failure analysis** (reward hacking, unsafe, instability, overfitting) — §11, M6
+      (`results/failure_analysis.{json,md}` + `reward_tradeoff.png` / `edge_episodes.png`)
 - [ ] **Business memo** 1–2 pp deploy/shadow/reject, LaTeX → PDF (tectonic) — §12, M7
 - [ ] **Saved run artifact** (PPO) so grader needn't retrain — §5, M5
 - [ ] **Reproducibility** (uv, fixed seeds, one command, < 15 min) — §9
