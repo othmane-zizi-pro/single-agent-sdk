@@ -38,6 +38,23 @@ tuned-(s,S) reference lines; `baseline_vs_agent.png`; `policy_heatmap.png` from 
 share the uniform `act(obs)->order_qty` interface, so reuse `baselines.rollout_profits` and load
 the agent via `QLearningPolicy.load("artifacts/qtable.npy")`.
 
+> **★ M3 framing — USER-CONFIRMED (Othmane, 2026-06-14): "honest 95.8% + headroom line."**
+> The headline is reported honestly, NOT spec-hacked into a forced win (the rubric never requires
+> beating the baseline; it rewards honest evaluation + correct RL concepts). M4/M7 must therefore
+> report, on the held-out eval seeds, **four reference points** on `baseline_vs_agent.png` and in
+> `results/metrics.json`:
+>   1. **Random** (~540) — lower bound.
+>   2. **Q-learning** (~1432) — the headline learned agent.
+>   3. **Information-matched binned (s,S)** (~1461) — an (s,S) policy that sees only the SAME
+>      width-5 bins as the Q-table (apples-to-apples: the bar Q can fairly be compared to). Q ≈ this.
+>      Implement as `SSPolicy(..., binned=True)` (quantize `on_hand`/`pipeline` to bin-representative
+>      values `bin*width` before the (s,S) rule) and tune it with `tune_ss(..., binned=True)`.
+>   4. **Exact-state tuned (s,S)** (1495) — drawn as a **faint "headroom / soft upper bound" line**,
+>      NOT the bar Q must clear (it sees finer state than the agent; cf. the §3 unconstrained-(s,S)
+>      headroom idea). The ~4% Q-vs-exact gap **is** the documented §2.1 discretization-aliasing cost
+>      — a "correct RL concepts" talking point, not a defect.
+> Keep the existing `SSPolicy`/`tune_ss` API; add the `binned` option without breaking M2 tests.
+
 > **M3 done (tabular Q-learning — headline).** `q_learning.py` = `QLearningPolicy` (greedy
 > `act(obs)->order_qty`, ε=0, deterministic argmax; `save`/`load` round-trip via `np.save`/`np.load`),
 > `train_one_seed()` and the `train()` driver. Built to §4: `(11,9,9)` zero-init Q-table, Bellman
