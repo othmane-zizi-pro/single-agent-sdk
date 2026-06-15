@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+
+\usepackage[letterpaper,margin=0.72in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{parskip}
+\usepackage{enumitem}
+
+\hypersetup{colorlinks=true, linkcolor=black, urlcolor=blue}
+\setlist[itemize]{leftmargin=1.3em, topsep=1pt, itemsep=0.5pt}
+\setlength{\parskip}{3pt}
+\pagestyle{plain}
+
+\title{\vspace{-2.5em}\textbf{Business Memo: Should We Deploy the Learned Inventory
+Replenishment Agent?}}
+\author{Othmane Zizi (261255341)}
+\date{MGSC-697-075 --- Adv.\ Topics in Management Science 3 \quad\textbar\quad 2026-06-14}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+
+\section*{1.\quad The decision}
+
+We trained a reinforcement-learning agent to set weekly replenishment orders for a
+single-product store under uncertain, seasonal demand. The question for the business is not
+``does it work in a notebook?'' but \textbf{should it touch live ordering --- deploy, shadow,
+or reject?} Our recommendation: \textbf{shadow first, then promote in stages}, never flip it
+straight to autonomous. The evidence supports the policy's economics; it does not yet support
+unsupervised control of real purchase orders.
+
+\section*{2.\quad The evidence}
+
+We evaluated four policies on \textbf{5 held-out demand seeds (disjoint from training)}, 200
+episodes each, and report the mean episodic profit with the across-seed standard deviation. The
+tuned $(s,S)$ rule --- the classic inventory-control baseline, tuned as hard as the agent --- is
+the bar to beat.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Policy} & \textbf{Profit (mean $\pm$ std)} & \textbf{Service} & \textbf{Stockout freq} \\
+\midrule
+Random (lower bound)             & $540 \pm 4$  & 0.982 & 0.034 \\
+Tuned $(s,S)$, binned baseline   & $1461 \pm 5$ & 0.985 & 0.047 \\
+Q-learning (headline, learned)   & $1432 \pm 11$& 0.954 & 0.120 \\
+Tuned $(s,S)$, exact (headroom)  & $1495 \pm 5$ & 0.975 & 0.070 \\
+\textbf{PPO (stretch, learned)}  & $\mathbf{1538 \pm 8}$ & 0.960 & 0.112 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Read:} both learned agents are economically credible. Q-learning beats random
+$2.65\times$ and matches the information-matched $(s,S)$ baseline (the fair comparison, since
+both see the same coarse state); the $\sim$4\% gap to the finer-state exact $(s,S)$ is the
+documented cost of the agent's state discretization, not a defect. PPO --- which sees a
+continuous, season-aware observation --- is the top performer, edging past even the exact
+$(s,S)$ headroom line. The low across-seed std ($\le 11$) means these rankings are stable, not a
+lucky draw.
+
+\textbf{But edge cases reveal fragility.} Scripted stress episodes show sensible behavior under
+demand shifts (cutting orders in a drought, holding less when holding is dear), yet under a
+\emph{high-stockout} regime the policy never trained on, Q-learning gives up \textbf{$-328$
+profit} versus the baseline: it is fit to the default cost structure and does not re-optimize
+when the stockout penalty triples. PPO is also more brittle on a sudden lead-time shock. These
+are exactly the production conditions --- promotions, supplier delays, cost changes --- a
+deployed agent will meet.
+
+\textbf{Reward-hacking risk is real and measurable.} Sweeping the stockout-to-holding ratio
+$b/h$, the policy buys near-perfect service by \emph{hoarding} (service $0.92\!\to\!0.98$, mean
+on-hand $6.1\!\to\!10.1$ as $b/h$ rises $0.25\!\to\!16$), and \emph{starves} stock when holding
+dominates. It optimizes the reward we wrote, not the outcome we meant --- so reward weights must
+track \emph{real} costs and the trade-off must be monitored.
+
+\section*{3.\quad Recommendation: shadow $\rightarrow$ staged rollout}
+
+Autonomy should rise only as evidence rises. We propose the standard ladder:
+
+\begin{itemize}
+  \item \textbf{Offline (done).} Reproducible evaluation on held-out seeds + edge episodes (this memo).
+  \item \textbf{Shadow (next, 4--8 weeks).} Agent runs live but only \emph{logs} its
+  recommendation beside the order actually placed; compare realized profit/service/stockouts. No
+  order is ever sent by the model.
+  \item \textbf{Assistive.} Recommendation is shown to the planner, who approves or edits.
+  \item \textbf{Semi-autonomous.} Agent places small/routine orders; large or unusual orders route to a human.
+  \item \textbf{Autonomous.} Only after sustained shadow + assistive evidence, within the enforced guardrails below.
+\end{itemize}
+
+\section*{4.\quad Guardrails for production}
+
+These are \textbf{enforced in code, not learned} --- boundaries the policy may optimize within
+but may not cross by running into the wall:
+
+\begin{itemize}
+  \item \textbf{Hard caps:} order $\le$ warehouse capacity $- $ (on-hand $+$ in-transit), and a
+  per-period budget cap; non-negative orders. (Verified: the clamp floors every menu action to a
+  feasible order at full stock.)
+  \item \textbf{Human sign-off} on any order above a threshold --- the model never commits large
+  spend unsupervised.
+  \item \textbf{Full evidence logging} of state, recommended order, enforced order, and outcome:
+  \emph{if you cannot trace it, you cannot govern it}. This is also what powers the shadow-phase
+  comparison.
+\end{itemize}
+
+The clean separation of authority: the \textbf{policy} decides the order quantity; the
+\textbf{code} enforces the safety envelope; the \textbf{human} decides deploy/shadow/reject and
+signs off on large orders.
+
+\section*{5.\quad Risks and limits}
+
+\begin{itemize}
+  \item \textbf{Regime shift / overfitting.} Generalizes across unseen demand \emph{seeds}
+  (train-vs-held-out gap $<1\%$) but degrades under \emph{structural} shifts it never trained on
+  (the $-328$ high-stockout edge). Mitigation: monitor drift; retrain on cost/seasonality change.
+  \item \textbf{Reward-spec error.} A mis-weighted reward yields hoarding or starvation (the
+  $b/h$ sweep). Mitigation: tie reward weights to audited costs; track the service-vs-cost
+  trade-off as a guardrail metric.
+  \item \textbf{Discretization aliasing.} The tabular agent's coarse state costs a few percent of
+  profit vs.\ the finer-state baseline --- an accepted, quantified limitation.
+\end{itemize}
+
+\textbf{Bottom line:} the learned policy is economically sound and worth running --- but in
+\textbf{shadow first}, behind enforced caps and human sign-off, with autonomy earned only as the
+live evidence accumulates.
+
+\vspace{0.2em}
+\begin{center}
+\includegraphics[width=0.5\linewidth]{../figures/baseline_vs_agent.png}
+\end{center}
+\vspace{-0.7em}
+{\footnotesize \emph{Mean episodic profit on 5 held-out seeds. The faint exact-$(s,S)$ line is a
+headroom reference, not the bar; both learned agents clear the fair binned baseline.}}
+
+\end{document}

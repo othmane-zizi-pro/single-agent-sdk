@@ -28,13 +28,44 @@ The agent is the policy **plus** the framing, the baseline it must beat, the enf
 envelope, the evaluation that proves it, and the deploy/shadow/reject call.
 
 ### 0.2 What to do next
-➡️ **Start Milestone M7 (README + LaTeX→PDF business memo)** in §12/§13 — the final milestone.
-Write the Assignment-1-standard `README.md` (problem framing §2, how-to-run §9, results with the
-four required figures embedded + the two M6 optional figures, the §11 failure analysis citing
-`results/failure_analysis.md`, repro) and the 1–2 pp `report/report.tex` → `report.pdf` (tectonic)
-arguing **shadow → staged → autonomous** from the evidence. All of M0–M6 are ✅: simulator,
-baselines, headline Q-learning, PPO stretch + saved artifact, the full evaluation harness + 6
-figures, and the failure analysis backed by results — see the done-notes below.
+✅ **PROJECT COMPLETE — all milestones M0–M7 are ✅ done.** The full pipeline runs clean
+end-to-end (`bash scripts/run_all.sh`) in **~2:31** with a fresh PPO retrain (~2:00 with
+`--skip-ppo-train`), regenerating every artifact, result, and figure — well under the 10–15 min
+budget. The headline Q-learning agent, the PPO stretch + saved artifact, the full evaluation
+harness, the six figures, the failure analysis, the Assignment-1-standard README, and the
+1–2 pp LaTeX→PDF business memo are all in place and backed by real numbers.
+➡️ **Next step:** end-to-end acceptance review by the user. **Await Othmane's go-ahead before
+any PR.** Do NOT push to `main`; all commits stay on the `feat/inventory-rl` branch (CLAUDE.md).
+
+> **M7 done (README + LaTeX→PDF business memo + reproducibility entrypoints).** Produced:
+> (1) **`README.md`** (317 lines, Assignment-1 standard) — problem framing (state/action/reward
+> formula + newsvendor justification + the S\*=33-not-27 batching note/transition/horizon),
+> how-to-run (`uv sync --extra dev`, `bash scripts/run_all.sh`, `--skip-ppo-train`, `uv run
+> pytest`, per-stage CLI), results with **all four required figures + the two optional M6
+> figures embedded** (relative `figures/*.png`) and the held-out table with the REAL numbers
+> (Random 540 / binned (s,S) 1461 / Q-learning 1432 / exact (s,S) 1495 headroom / PPO 1538), the
+> honest M3 framing (95.8% + headroom + binned apples-to-apples bar + discretization aliasing),
+> baselines (random + tuned (s,S)=(22,33), why S\*=33 via fixed-cost K batching), agents
+> (off-policy Q-learning vs on-policy PPO, both arms of the model-free fork), evaluation
+> (5 held-out seeds, edge episodes, ablations), the §11 failure-analysis table summarized from
+> `results/failure_analysis.md`, reproducibility, repo layout, and the §16 concept citations.
+> (2) **`report/report.tex` → `report/report.pdf`** — the business memo, **2 pages** (verified
+> via `mdls`), built with **tectonic 0.15.0**: decision (deploy/shadow/reject) → evidence (the
+> real held-out profit table + CI, service, edge fragility incl. the high_stockout −328, the b/h
+> reward-hacking sweep) → recommendation (**shadow → assistive → semi-autonomous → autonomous**,
+> "autonomy should rise only as evidence rises") → guardrails (enforced caps + human sign-off +
+> evidence logging, the three-way decide split) → risks (regime shift, reward-spec error,
+> aliasing). Embeds `baseline_vs_agent.png`. Standard packages only (article, geometry, booktabs,
+> graphicx, hyperref, enumitem, parskip).
+> (3) **`src/inventory_rl/cli.py`** — argparse entrypoint with `tune` / `train-q` / `train-ppo`
+> (honors `--skip-ppo-train`) / `evaluate` / `plots` / `all`, wired to the existing module funcs;
+> the `inventory-rl` console script routes here.
+> (4) **`scripts/run_all.sh`** — `set -euo pipefail`, cd's to repo root, runs `uv run python -m
+> inventory_rl.cli all "$@"` (forwards `--skip-ppo-train` etc.), executable.
+> **VERIFIED:** full `run_all.sh` ran clean end-to-end (EXIT=0) — fresh retrain **2:31** wall
+> (PPO 43.8s), `--skip-ppo-train` **1:49**; regenerated metrics match the README numbers
+> bit-for-bit (deterministic seeds); **55 non-slow tests pass** (3 slow deselected) in ~27s; all
+> 6 figures present; `report.pdf` = 2 pages. **No decision/blocker.**
 
 > **M6 done (failure analysis — experiments + writeup).** All four `instructions.md` modes are
 > **demonstrated with results** (not asserted), as new functions in `evaluate.py` + new figures in
@@ -210,7 +241,7 @@ figures, and the failure analysis backed by results — see the done-notes below
 | M4 | Evaluation harness + 4 plots | ✅ done |
 | M5 | PPO stretch + **saved artifact** | ✅ done |
 | M6 | Failure analysis (experiments + writeup) | ✅ done |
-| M7 | README + LaTeX→PDF business memo | ⬜ not started |
+| M7 | README + LaTeX→PDF business memo | ✅ done |
 
 Marker legend: ⬜ not started · 🟡 in progress · ✅ done (with acceptance criteria met).
 
@@ -618,17 +649,19 @@ and regenerates every artifact, metric, and figure.
 ---
 
 ## 14. Deliverables checklist (tied to `instructions.md`)
-- [ ] Working code project + **great README** (Assignment-1 standard) — §8, M7
-- [ ] **Problem framing** (state/action/reward/transition/horizon) — §2, README + memo
-- [ ] **Baseline** (random + **tuned** (s,S)) — §3, M2
-- [ ] **Learning agent** (tabular Q-learning + PPO stretch) — §4, §5, M3, M5
-- [ ] **Evaluation vs baseline** + edge episodes — §6, M4
-- [ ] **Plots** (learning curve, baseline-vs-agent, policy heatmap, trajectory) — §7, M4
+- [x] Working code project + **great README** (Assignment-1 standard) — §8, M7
+- [x] **Problem framing** (state/action/reward/transition/horizon) — §2, README + memo
+- [x] **Baseline** (random + **tuned** (s,S)) — §3, M2
+- [x] **Learning agent** (tabular Q-learning + PPO stretch) — §4, §5, M3, M5
+- [x] **Evaluation vs baseline** + edge episodes — §6, M4
+- [x] **Plots** (learning curve, baseline-vs-agent, policy heatmap, trajectory) — §7, M4
 - [x] **Failure analysis** (reward hacking, unsafe, instability, overfitting) — §11, M6
       (`results/failure_analysis.{json,md}` + `reward_tradeoff.png` / `edge_episodes.png`)
-- [ ] **Business memo** 1–2 pp deploy/shadow/reject, LaTeX → PDF (tectonic) — §12, M7
-- [ ] **Saved run artifact** (PPO) so grader needn't retrain — §5, M5
-- [ ] **Reproducibility** (uv, fixed seeds, one command, < 15 min) — §9
+- [x] **Business memo** 1–2 pp deploy/shadow/reject, LaTeX → PDF (tectonic) — §12, M7
+      (`report/report.pdf`, 2 pages, built with tectonic 0.15.0)
+- [x] **Saved run artifact** (PPO) so grader needn't retrain — §5, M5
+- [x] **Reproducibility** (uv, fixed seeds, one command, < 15 min) — §9
+      (`bash scripts/run_all.sh` → full retrain ~2:31, `--skip-ppo-train` ~1:49)
 
 ---
 
