@@ -33,6 +33,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from .config import DEFAULT_CONFIG, Config
+from .discretize import onhand_bin, pipeline_bin
 from .env import InventorySim, Observation
 
 
@@ -64,19 +65,46 @@ class SSPolicy:
     nearest action-menu value; ``snap=False`` orders the exact ``S-IP`` (the
     "unconstrained" headroom reference of §3). The environment still applies the
     enforced capacity clamp on top.
+
+    ``binned`` (default ``False``) is the **information-matched** variant
+    (plan.md M3 framing block / §2.1): before applying the (s, S) rule the policy
+    sees ``on_hand``/``pipeline`` only through the *same* width-5 bins as the
+    tabular Q-table — each value is quantized to its bin's representative
+    ``bin_index * bin_width``. This makes the (s, S) baseline an apples-to-apples
+    bar for Q-learning (both see the same coarse state), as opposed to the
+    default exact-state policy which observes finer information than the agent and
+    serves as the faint "headroom / soft upper-bound" reference. ``binned=False``
+    by default so existing M2 behaviour and tests are unchanged.
     """
 
-    def __init__(self, s: int, S: int, cfg: Config = DEFAULT_CONFIG, snap: bool = True) -> None:
+    def __init__(
+        self,
+        s: int,
+        S: int,
+        cfg: Config = DEFAULT_CONFIG,
+        snap: bool = True,
+        binned: bool = False,
+    ) -> None:
         if S < s:
             raise ValueError("require S >= s")
         self.s = int(s)
         self.S = int(S)
         self.cfg = cfg
         self.snap = snap
-        self.name = f"(s,S)=({self.s},{self.S})"
+        self.binned = binned
+        tag = "binned (s,S)" if binned else "(s,S)"
+        self.name = f"{tag}=({self.s},{self.S})"
+
+    def _ip(self, obs: Observation) -> int:
+        """Inventory position; quantized to bin representatives when ``binned``."""
+        if not self.binned:
+            return obs.on_hand + obs.pipeline
+        on_hand = onhand_bin(obs.on_hand, self.cfg) * self.cfg.onhand_bin_width
+        pipeline = pipeline_bin(obs.pipeline, self.cfg) * self.cfg.pipeline_bin_width
+        return on_hand + pipeline
 
     def act(self, obs: Observation) -> int:
-        ip = obs.on_hand + obs.pipeline
+        ip = self._ip(obs)
         raw = self.S - ip if ip <= self.s else 0
         if raw <= 0:
             return 0
@@ -132,17 +160,36 @@ def _demand_matrix(cfg: Config, seeds, episodes_per_seed: int) -> np.ndarray:
     return np.vstack(blocks).astype(np.int64)
 
 
+def _bin_repr(values: np.ndarray, width: int, n_bins: int) -> np.ndarray:
+    """Quantize integer values to their bin representative ``bin_index*width``.
+
+    Vectorized counterpart of the ``binned`` path in :class:`SSPolicy` (matches
+    ``discretize.onhand_bin`` / ``pipeline_bin`` capping at ``n_bins-1``).
+    """
+    idx = np.minimum(values // width, n_bins - 1)
+    return idx * width
+
+
 def ss_profits_vectorized(
-    s: int, S: int, demand: np.ndarray, cfg: Config = DEFAULT_CONFIG, snap: bool = True
+    s: int,
+    S: int,
+    demand: np.ndarray,
+    cfg: Config = DEFAULT_CONFIG,
+    snap: bool = True,
+    binned: bool = False,
 ) -> np.ndarray:
     """Per-episode profit of the (s,S) policy over a [E, H] demand matrix (L=1).
 
     Replicates the §2.4 dynamics exactly, vectorized across episodes. Assumes the
     default lead time L=1 (the only regime used for tuning). Verified against the
-    real :class:`InventorySim` in the tests.
+    real :class:`InventorySim` in the tests. With ``binned=True`` the inventory
+    position is quantized to width-5 bin representatives before the (s,S) rule —
+    the information-matched variant (plan.md M3 framing block).
     """
     if cfg.lead_time != 1:
         raise ValueError("vectorized (s,S) rollout assumes lead_time == 1")
+    from .discretize import N_ONHAND_BINS, N_PIPELINE_BINS
+
     menu = np.asarray(cfg.action_menu)
     e, h = demand.shape
     on_hand = np.full(e, cfg.init_on_hand, dtype=np.int64)
@@ -150,7 +197,12 @@ def ss_profits_vectorized(
     profit = np.zeros(e, dtype=np.float64)
 
     for t in range(h):
-        ip = on_hand + pipeline
+        if binned:
+            ip = _bin_repr(on_hand, cfg.onhand_bin_width, N_ONHAND_BINS) + _bin_repr(
+                pipeline, cfg.pipeline_bin_width, N_PIPELINE_BINS
+            )
+        else:
+            ip = on_hand + pipeline
         raw = np.where(ip <= s, S - ip, 0)
         raw = np.maximum(raw, 0)
         if snap:
@@ -187,10 +239,11 @@ class SSTuneResult:
     S: int
     mean_profit: float
     snap: bool
+    binned: bool = False
 
     @property
     def policy(self) -> SSPolicy:
-        return SSPolicy(self.s, self.S, snap=self.snap)
+        return SSPolicy(self.s, self.S, snap=self.snap, binned=self.binned)
 
 
 def tune_ss(
@@ -198,20 +251,26 @@ def tune_ss(
     seeds=None,
     episodes_per_seed: int = 50,
     snap: bool = True,
+    binned: bool = False,
 ) -> SSTuneResult:
     """Grid-search (s, S) on the training seeds; return the profit-maximizing pair.
 
     s ranges over {0..I_max}, S over {s..I_max} (§3). Common random numbers make
     every pair see the same demand, so the ranking is low-variance and the search
-    runs in well under a second.
+    runs in well under a second. ``binned=True`` tunes the information-matched
+    variant that sees only the width-5 bins (plan.md M3 framing block).
     """
     seeds = tuple(seeds) if seeds is not None else cfg.train_seeds
     demand = _demand_matrix(cfg, seeds, episodes_per_seed)
 
-    best = SSTuneResult(s=0, S=0, mean_profit=float("-inf"), snap=snap)
+    best = SSTuneResult(s=0, S=0, mean_profit=float("-inf"), snap=snap, binned=binned)
     for s in range(cfg.I_max + 1):
         for big_s in range(s, cfg.I_max + 1):
-            mean_profit = float(ss_profits_vectorized(s, big_s, demand, cfg, snap).mean())
+            mean_profit = float(
+                ss_profits_vectorized(s, big_s, demand, cfg, snap, binned).mean()
+            )
             if mean_profit > best.mean_profit:
-                best = SSTuneResult(s=s, S=big_s, mean_profit=mean_profit, snap=snap)
+                best = SSTuneResult(
+                    s=s, S=big_s, mean_profit=mean_profit, snap=snap, binned=binned
+                )
     return best

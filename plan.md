@@ -28,15 +28,37 @@ The agent is the policy **plus** the framing, the baseline it must beat, the enf
 envelope, the evaluation that proves it, and the deploy/shadow/reject call.
 
 ### 0.2 What to do next
-➡️ **Start Milestone M4 (Evaluation harness + 4 plots)** in §13/§6/§7. Build
-`src/inventory_rl/evaluate.py` (rollout · per-policy metrics from §6.1 · ≥5 held-out eval seeds ·
-the 5 edge episodes §6.3 · the ablations §6.4 → `results/metrics.json` + `results/*.csv`) and
-`src/inventory_rl/plots.py` (the four required figures §7: `learning_curve.png` from
-`artifacts/qlearn_train_log.csv` with the rolling-mean ± std band over `train_seeds` + random /
-tuned-(s,S) reference lines; `baseline_vs_agent.png`; `policy_heatmap.png` from the saved
-`qtable.npy`; `trajectory.png`). All four policies (Random / (s,S) / Q-learning / [PPO later])
-share the uniform `act(obs)->order_qty` interface, so reuse `baselines.rollout_profits` and load
-the agent via `QLearningPolicy.load("artifacts/qtable.npy")`.
+➡️ **Start Milestone M5 (PPO stretch + saved artifact)** in §13/§5. Build
+`src/inventory_rl/gym_env.py` (`InventoryGymEnv(gymnasium.Env)` wrapping the *same* `InventorySim`:
+`action_space=Discrete(9)` index→menu, `observation_space=Box(-1,1,(4,))` =
+`[on_hand/I_max, pipeline/Q_max, sin(2πt/H), cos(2πt/H)]`, gymnasium 5-tuple step) and
+`src/inventory_rl/ppo.py` (SB3 PPO with the §5 hyperparameters → saves `artifacts/ppo_inventory.zip`
++ `artifacts/ppo_train_log.csv`; a `load_ppo_policy(path, cfg)` returning a wrapper with the uniform
+`act(obs)->order_qty` interface; **CLI flag `--skip-ppo-train` reloads the saved artifact**). The M4
+harness **already auto-adds PPO** to the policy set/plots once `artifacts/ppo_inventory.zip` exists
+(`evaluate.build_policies` imports `inventory_rl.ppo.load_ppo_policy` lazily) — so after training,
+re-run `python -m inventory_rl.evaluate` + `python -m inventory_rl.plots` to refresh metrics/figures
+with the PPO bar. Budget 3–6 min CPU; commit the saved artifact so the grader needn't retrain.
+
+> **M4 done (evaluation harness + 4 plots).** `evaluate.py` = §6.1 metrics (profit, service,
+> stockout-freq, mean on-hand, order-freq, reward decomposition) reported mean±std across the
+> 5 held-out `eval_seeds` × 200 ep; the 5 §6.3 **edge episodes** (demand spike/drought, h×5, b×3,
+> lead-time shock — via default-off `InventorySim` hooks added to `env.py`); the §6.4 **ablations**
+> (γ, ε-schedule, bin-width, training-budget, b/h reward sweep) → `results/metrics.json` +
+> `policy_metrics.csv` / `edge_episodes.csv` / `ablations.csv`. `plots.py` renders the **four
+> required figures** to `figures/` (learning_curve, baseline_vs_agent, policy_heatmap, trajectory).
+> **39 tests green in 24 s.** Runtimes: core eval 0.6 s, ablations 43 s (1 seed × 15 k ep — reduced
+> from 20 k for the budget, logged, NOT silent). `discretize.py` bin counts are now **cfg-derived**
+> (width-5 → the canonical (11,9,9); enables the bin-width ablation), `SSPolicy(binned=True)` +
+> `tune_ss(binned=True)` add the information-matched bar — M1/M2 behaviour unchanged.
+>
+> **HELD-OUT TABLE (mean profit / service):** Random 540 / .98 · **binned (s,S)=(20,30) 1461 / .98
+> (apples-to-apples)** · **Q-learning 1432 / .95** · exact (s,S)=(22,33) 1495 / .97 (headroom line).
+> Heatmap shows a clean **base-stock band** (order↑ as inventory↓; rarely-visited high-IP cells are
+> noisy = the aliasing/coverage story). **Ablations confirm the RL story:** pure-greedy ε collapses
+> to 583 (exploration matters); bin-width 10 → 1139 vs 5 → 1438 (coarse aliasing hurts); budget
+> converges by ~5 k ep; **b/h sweep service 0.92→0.98 as b/h 1→16 (the reward-hacking trade-off,
+> feeds §11/M6).** PPO slot auto-fills in M5.
 
 > **★ M3 framing — USER-CONFIRMED (Othmane, 2026-06-14): "honest 95.8% + headroom line."**
 > The headline is reported honestly, NOT spec-hacked into a forced win (the rubric never requires
@@ -119,7 +141,7 @@ the agent via `QLearningPolicy.load("artifacts/qtable.npy")`.
 | M1 | `InventorySim` core simulator + unit tests | ✅ done |
 | M2 | Baselines: random + tuned (s,S) | ✅ done |
 | M3 | **Tabular Q-learning (headline)** | ✅ done |
-| M4 | Evaluation harness + 4 plots | ⬜ not started |
+| M4 | Evaluation harness + 4 plots | ✅ done |
 | M5 | PPO stretch + **saved artifact** | ⬜ not started |
 | M6 | Failure analysis (experiments + writeup) | ⬜ not started |
 | M7 | README + LaTeX→PDF business memo | ⬜ not started |

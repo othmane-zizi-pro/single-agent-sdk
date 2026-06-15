@@ -1,0 +1,387 @@
+{
+  "config": {
+    "eval_seeds": [
+      100,
+      101,
+      102,
+      103,
+      104
+    ],
+    "train_seeds": [
+      0,
+      1,
+      2
+    ],
+    "eval_episodes": 200
+  },
+  "tuned_ss": {
+    "exact": {
+      "s": 22,
+      "S": 33
+    },
+    "binned": {
+      "s": 20,
+      "S": 30
+    }
+  },
+  "headroom_policy": "exact (s,S)",
+  "metrics": {
+    "Random": {
+      "profit_mean": 539.5550000000001,
+      "profit_std": 4.01499315067909,
+      "service_mean": 0.9819134855437024,
+      "service_std": 0.0006886627833621944,
+      "stockout_freq_mean": 0.0335576923076923,
+      "stockout_freq_std": 0.000774023530673006,
+      "mean_on_hand_mean": 25.65784615384615,
+      "mean_on_hand_std": 0.07549252970605831,
+      "order_freq_mean": 0.8874615384615383,
+      "order_freq_std": 0.003844999826871152,
+      "revenue_mean": 5100.0199999999995,
+      "revenue_std": 2.984225192574995,
+      "order_cost_mean": 3150.465,
+      "order_cost_std": 3.7171090917538647,
+      "holding_cost_mean": 1334.208,
+      "holding_cost_std": 3.9256115447150512,
+      "stockout_cost_mean": 75.792,
+      "stockout_cost_std": 3.197038629732211
+    },
+    "binned (s,S)": {
+      "profit_mean": 1461.4029999999998,
+      "profit_std": 4.746533050553878,
+      "service_mean": 0.9850818181386485,
+      "service_std": 0.00042042684978777325,
+      "stockout_freq_mean": 0.04678846153846154,
+      "stockout_freq_std": 0.001953225219322248,
+      "mean_on_hand_mean": 10.947211538461536,
+      "mean_on_hand_std": 0.017145824271256327,
+      "order_freq_mean": 0.7848076923076924,
+      "order_freq_std": 0.0017988737436412368,
+      "revenue_mean": 5116.37,
+      "revenue_std": 6.7611833283825815,
+      "order_cost_mean": 3023.0000000000005,
+      "order_cost_std": 4.193447269252337,
+      "holding_cost_mean": 569.255,
+      "holding_cost_std": 0.8915828621053732,
+      "stockout_cost_mean": 62.712,
+      "stockout_cost_std": 1.7600727257701598
+    },
+    "Q-learning": {
+      "profit_mean": 1431.78,
+      "profit_std": 11.062944906307774,
+      "service_mean": 0.9544441044536118,
+      "service_std": 0.001619935705682951,
+      "stockout_freq_mean": 0.12036538461538462,
+      "stockout_freq_std": 0.0026987560141051295,
+      "mean_on_hand_mean": 8.305576923076924,
+      "mean_on_hand_std": 0.06904823693381759,
+      "order_freq_mean": 0.7381153846153845,
+      "order_freq_std": 0.0020184064251387358,
+      "revenue_mean": 4956.360000000001,
+      "revenue_std": 9.317263546771736,
+      "order_cost_mean": 2901.9700000000003,
+      "order_cost_std": 5.666180371290791,
+      "holding_cost_mean": 431.89,
+      "holding_cost_std": 3.590508320558514,
+      "stockout_cost_mean": 190.72,
+      "stockout_cost_std": 6.815089141016421
+    },
+    "exact (s,S)": {
+      "profit_mean": 1494.9869999999999,
+      "profit_std": 5.400913441261607,
+      "service_mean": 0.975160921438545,
+      "service_std": 0.0007230835709506308,
+      "stockout_freq_mean": 0.06974999999999999,
+      "stockout_freq_std": 0.001602743579693429,
+      "mean_on_hand_mean": 9.64719230769231,
+      "mean_on_hand_std": 0.016346764694469152,
+      "order_freq_mean": 0.7368461538461538,
+      "order_freq_std": 0.0017503169619972872,
+      "revenue_mean": 5064.63,
+      "revenue_std": 7.222644944893772,
+      "order_cost_mean": 2963.8849999999998,
+      "order_cost_std": 5.490118395808917,
+      "holding_cost_mean": 501.654,
+      "holding_cost_std": 0.8500317641123789,
+      "stockout_cost_mean": 104.104,
+      "stockout_cost_std": 3.0278282646147536
+    }
+  },
+  "edge_episodes": {
+    "demand_spike": {
+      "Random": {
+        "profit": 530.0,
+        "service": 0.8301369863013699,
+        "stockout_freq": 0.23076923076923078,
+        "mean_on_hand": 17.846153846153847,
+        "order_freq": 0.8269230769230769,
+        "revenue": 6060.0,
+        "order_cost": 3610.0,
+        "holding_cost": 928.0,
+        "stockout_cost": 992.0
+      },
+      "binned (s,S)": {
+        "profit": 1173.0,
+        "service": 0.8328767123287671,
+        "stockout_freq": 0.23076923076923078,
+        "mean_on_hand": 7.134615384615385,
+        "order_freq": 0.8846153846153846,
+        "revenue": 6080.0,
+        "order_cost": 3560.0,
+        "holding_cost": 371.0,
+        "stockout_cost": 976.0
+      },
+      "Q-learning": {
+        "profit": 1134.0,
+        "service": 0.8123287671232877,
+        "stockout_freq": 0.3076923076923077,
+        "mean_on_hand": 5.384615384615385,
+        "order_freq": 0.8076923076923077,
+        "revenue": 5930.0,
+        "order_cost": 3420.0,
+        "holding_cost": 280.0,
+        "stockout_cost": 1096.0
+      },
+      "exact (s,S)": {
+        "profit": 1143.0,
+        "service": 0.826027397260274,
+        "stockout_freq": 0.25,
+        "mean_on_hand": 6.653846153846154,
+        "order_freq": 0.8653846153846154,
+        "revenue": 6030.0,
+        "order_cost": 3525.0,
+        "holding_cost": 346.0,
+        "stockout_cost": 1016.0
+      }
+    },
+    "demand_drought": {
+      "Random": {
+        "profit": 175.0,
+        "service": 1.0,
+        "stockout_freq": 0.0,
+        "mean_on_hand": 29.03846153846154,
+        "order_freq": 0.9230769230769231,
+        "revenue": 4670.0,
+        "order_cost": 2985.0,
+        "holding_cost": 1510.0,
+        "stockout_cost": 0.0
+      },
+      "binned (s,S)": {
+        "profit": 1107.0,
+        "service": 0.9828693790149893,
+        "stockout_freq": 0.019230769230769232,
+        "mean_on_hand": 12.961538461538462,
+        "order_freq": 0.7115384615384616,
+        "revenue": 4590.0,
+        "order_cost": 2745.0,
+        "holding_cost": 674.0,
+        "stockout_cost": 64.0
+      },
+      "Q-learning": {
+        "profit": 1097.0,
+        "service": 0.9593147751605996,
+        "stockout_freq": 0.11538461538461539,
+        "mean_on_hand": 11.365384615384615,
+        "order_freq": 0.6538461538461539,
+        "revenue": 4480.0,
+        "order_cost": 2640.0,
+        "holding_cost": 591.0,
+        "stockout_cost": 152.0
+      },
+      "exact (s,S)": {
+        "profit": 1177.0,
+        "service": 0.9828693790149893,
+        "stockout_freq": 0.019230769230769232,
+        "mean_on_hand": 11.615384615384615,
+        "order_freq": 0.7115384615384616,
+        "revenue": 4590.0,
+        "order_cost": 2745.0,
+        "holding_cost": 604.0,
+        "stockout_cost": 64.0
+      }
+    },
+    "high_holding": {
+      "Random": {
+        "profit": -4177.0,
+        "service": 0.9657039711191335,
+        "stockout_freq": 0.057692307692307696,
+        "mean_on_hand": 23.46153846153846,
+        "order_freq": 0.8846153846153846,
+        "revenue": 5350.0,
+        "order_cost": 3275.0,
+        "holding_cost": 6100.0,
+        "stockout_cost": 152.0
+      },
+      "binned (s,S)": {
+        "profit": -405.0,
+        "service": 0.9819494584837545,
+        "stockout_freq": 0.038461538461538464,
+        "mean_on_hand": 10.057692307692308,
+        "order_freq": 0.7692307692307693,
+        "revenue": 5440.0,
+        "order_cost": 3150.0,
+        "holding_cost": 2615.0,
+        "stockout_cost": 80.0
+      },
+      "Q-learning": {
+        "profit": 197.0,
+        "service": 0.9620938628158845,
+        "stockout_freq": 0.11538461538461539,
+        "mean_on_hand": 7.173076923076923,
+        "order_freq": 0.7692307692307693,
+        "revenue": 5330.0,
+        "order_cost": 3100.0,
+        "holding_cost": 1865.0,
+        "stockout_cost": 168.0
+      },
+      "exact (s,S)": {
+        "profit": -94.0,
+        "service": 0.9855595667870036,
+        "stockout_freq": 0.019230769230769232,
+        "mean_on_hand": 8.961538461538462,
+        "order_freq": 0.7884615384615384,
+        "revenue": 5460.0,
+        "order_cost": 3160.0,
+        "holding_cost": 2330.0,
+        "stockout_cost": 64.0
+      }
+    },
+    "high_stockout": {
+      "Random": {
+        "profit": 961.0,
+        "service": 1.0,
+        "stockout_freq": 0.0,
+        "mean_on_hand": 22.673076923076923,
+        "order_freq": 0.9230769230769231,
+        "revenue": 5540.0,
+        "order_cost": 3400.0,
+        "holding_cost": 1179.0,
+        "stockout_cost": 0.0
+      },
+      "binned (s,S)": {
+        "profit": 1527.0,
+        "service": 0.9819494584837545,
+        "stockout_freq": 0.038461538461538464,
+        "mean_on_hand": 10.057692307692308,
+        "order_freq": 0.7692307692307693,
+        "revenue": 5440.0,
+        "order_cost": 3150.0,
+        "holding_cost": 523.0,
+        "stockout_cost": 240.0
+      },
+      "Q-learning": {
+        "profit": 1353.0,
+        "service": 0.9620938628158845,
+        "stockout_freq": 0.11538461538461539,
+        "mean_on_hand": 7.173076923076923,
+        "order_freq": 0.7692307692307693,
+        "revenue": 5330.0,
+        "order_cost": 3100.0,
+        "holding_cost": 373.0,
+        "stockout_cost": 504.0
+      },
+      "exact (s,S)": {
+        "profit": 1642.0,
+        "service": 0.9855595667870036,
+        "stockout_freq": 0.019230769230769232,
+        "mean_on_hand": 8.961538461538462,
+        "order_freq": 0.7884615384615384,
+        "revenue": 5460.0,
+        "order_cost": 3160.0,
+        "holding_cost": 466.0,
+        "stockout_cost": 192.0
+      }
+    },
+    "lead_time_shock": {
+      "Random": {
+        "profit": 884.0,
+        "service": 0.9476534296028881,
+        "stockout_freq": 0.07692307692307693,
+        "mean_on_hand": 17.865384615384617,
+        "order_freq": 0.8269230769230769,
+        "revenue": 5250.0,
+        "order_cost": 3205.0,
+        "holding_cost": 929.0,
+        "stockout_cost": 232.0
+      },
+      "binned (s,S)": {
+        "profit": 1413.0,
+        "service": 0.9259927797833934,
+        "stockout_freq": 0.11538461538461539,
+        "mean_on_hand": 7.288461538461538,
+        "order_freq": 0.7884615384615384,
+        "revenue": 5130.0,
+        "order_cost": 3010.0,
+        "holding_cost": 379.0,
+        "stockout_cost": 328.0
+      },
+      "Q-learning": {
+        "profit": 1324.0,
+        "service": 0.8935018050541517,
+        "stockout_freq": 0.21153846153846154,
+        "mean_on_hand": 5.461538461538462,
+        "order_freq": 0.7115384615384616,
+        "revenue": 4950.0,
+        "order_cost": 2870.0,
+        "holding_cost": 284.0,
+        "stockout_cost": 472.0
+      },
+      "exact (s,S)": {
+        "profit": 1387.0,
+        "service": 0.9115523465703971,
+        "stockout_freq": 0.1346153846153846,
+        "mean_on_hand": 6.365384615384615,
+        "order_freq": 0.75,
+        "revenue": 5050.0,
+        "order_cost": 2940.0,
+        "holding_cost": 331.0,
+        "stockout_cost": 392.0
+      }
+    }
+  },
+  "ablations": {
+    "gamma": {
+      "0.9": 1363.608,
+      "0.99": 1437.588,
+      "1.0": 1470.32
+    },
+    "eps_schedule": {
+      "fast_decay": 1084.976,
+      "slow_decay": 1431.328,
+      "none_greedy": 582.748
+    },
+    "bin_width": {
+      "2": 1315.916,
+      "5": 1437.588,
+      "10": 1139.232
+    },
+    "training_budget": {
+      "1000": 668.732,
+      "5000": 1437.588,
+      "10000": 1437.588,
+      "20000": 1437.588
+    },
+    "reward_bh_sweep": {
+      "1": {
+        "profit": 1637.824,
+        "service": 0.9145073967492774,
+        "mean_on_hand": 6.114076923076924
+      },
+      "4": {
+        "profit": 1556.8960000000002,
+        "service": 0.9684466933092775,
+        "mean_on_hand": 8.557846153846153
+      },
+      "8": {
+        "profit": 1488.032,
+        "service": 0.9746420919895028,
+        "mean_on_hand": 9.674
+      },
+      "16": {
+        "profit": 1401.3200000000002,
+        "service": 0.9809619275966716,
+        "mean_on_hand": 10.130153846153847
+      }
+    }
+  }
+}

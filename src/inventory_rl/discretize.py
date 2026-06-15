@@ -23,14 +23,32 @@ N_ONHAND_BINS = 11
 N_PIPELINE_BINS = 9
 
 
+def n_onhand_bins(cfg: Config = DEFAULT_CONFIG) -> int:
+    """Number of on-hand bins, derived from the bin width: ``I_max // width + 1``.
+
+    For the default width-5 config this is ``50 // 5 + 1 = 11`` (== N_ONHAND_BINS).
+    Deriving it from the width lets the §6.4 bin-width ablation ({2, 5, 10}) resize
+    the table sensibly instead of clipping the whole inventory range into one bin.
+    """
+    return cfg.I_max // cfg.onhand_bin_width + 1
+
+
+def n_pipeline_bins(cfg: Config = DEFAULT_CONFIG) -> int:
+    """Number of pipeline bins, derived from the bin width: ``Q_max // width + 1``.
+
+    For the default width-5 config this is ``40 // 5 + 1 = 9`` (== N_PIPELINE_BINS).
+    """
+    return cfg.Q_max // cfg.pipeline_bin_width + 1
+
+
 def onhand_bin(on_hand: int, cfg: Config = DEFAULT_CONFIG) -> int:
     """Bin index for on-hand inventory, capped at the top bin."""
-    return min(int(on_hand) // cfg.onhand_bin_width, N_ONHAND_BINS - 1)
+    return min(int(on_hand) // cfg.onhand_bin_width, n_onhand_bins(cfg) - 1)
 
 
 def pipeline_bin(pipeline: int, cfg: Config = DEFAULT_CONFIG) -> int:
     """Bin index for in-transit (pipeline) inventory, capped at the top bin."""
-    return min(int(pipeline) // cfg.pipeline_bin_width, N_PIPELINE_BINS - 1)
+    return min(int(pipeline) // cfg.pipeline_bin_width, n_pipeline_bins(cfg) - 1)
 
 
 def state_index(obs: Observation, cfg: Config = DEFAULT_CONFIG) -> tuple[int, int]:
@@ -44,8 +62,12 @@ def n_actions(cfg: Config = DEFAULT_CONFIG) -> int:
 
 
 def qtable_shape(cfg: Config = DEFAULT_CONFIG) -> tuple[int, int, int]:
-    """Shape of the tabular Q array: (on_hand_bin, pipeline_bin, action)."""
-    return (N_ONHAND_BINS, N_PIPELINE_BINS, len(cfg.action_menu))
+    """Shape of the tabular Q array: (on_hand_bin, pipeline_bin, action).
+
+    Derived from the cfg bin widths (so the §6.4 bin-width ablation resizes it);
+    the default width-5 config gives the canonical ``(11, 9, 9)``.
+    """
+    return (n_onhand_bins(cfg), n_pipeline_bins(cfg), len(cfg.action_menu))
 
 
 def index_to_action(idx: int, cfg: Config = DEFAULT_CONFIG) -> int:

@@ -49,11 +49,28 @@ class InventorySim:
         config: Config = DEFAULT_CONFIG,
         seed: int | None = None,
         lead_time: int | None = None,
+        demand_multiplier=None,
+        lead_time_change: tuple[int, int] | None = None,
     ) -> None:
+        """Construct the simulator.
+
+        ``demand_multiplier`` and ``lead_time_change`` are **optional, default-off
+        hooks** used only by the M4 edge episodes (plan.md §6.3). When both are
+        ``None`` the dynamics are byte-for-byte the plan.md §2.4 default — every M1
+        test exercises this default path, so it must stay unchanged.
+
+        * ``demand_multiplier`` — either a scalar or a callable ``t -> float`` that
+          scales ``lam_t`` for the period(s) it covers (demand spike / drought
+          edges). ``None`` means a constant multiplier of 1.0.
+        * ``lead_time_change`` — ``(at_t, new_L)`` grows the lead-time pipeline to
+          ``new_L`` slots starting at period ``at_t`` (the supply-delay shock edge).
+        """
         self.cfg = config
         self.L = int(lead_time if lead_time is not None else config.lead_time)
         if self.L < 1:
             raise ValueError("lead_time must be >= 1")
+        self._demand_multiplier = demand_multiplier
+        self._lead_time_change = lead_time_change
         # One seeded Generator threaded through the whole sim (plan.md §9).
         self.rng = np.random.default_rng(seed)
         self.reset()
@@ -64,7 +81,15 @@ class InventorySim:
     # ------------------------------------------------------------------ #
     def lam(self, t: int) -> float:
         c = self.cfg
-        return c.lam_base * (1.0 + c.seasonal_amp * math.sin(2.0 * math.pi * t / c.horizon))
+        base = c.lam_base * (1.0 + c.seasonal_amp * math.sin(2.0 * math.pi * t / c.horizon))
+        return base * self._demand_mult(t)
+
+    def _demand_mult(self, t: int) -> float:
+        """Optional per-period demand multiplier (default 1.0). Edge hook (§6.3)."""
+        m = self._demand_multiplier
+        if m is None:
+            return 1.0
+        return float(m(t)) if callable(m) else float(m)
 
     # ------------------------------------------------------------------ #
     # reset to rho_0 (§2.6): on_hand=init_on_hand, pipeline=init_pipeline, t=0.
@@ -86,6 +111,26 @@ class InventorySim:
     def _pipeline_total(self) -> int:
         return int(sum(self.pipeline))
 
+    def _maybe_apply_lead_time_change(self) -> None:
+        """Grow the lead-time pipeline mid-episode (default-off edge hook, §6.3).
+
+        ``lead_time_change = (at_t, new_L)`` lengthens the arrival deque to
+        ``new_L`` slots once ``t >= at_t``. Existing in-transit orders keep their
+        relative position (left = arriving soonest); the extra slots are appended
+        at the right (furthest out), so nothing already ordered is lost. No-op when
+        the hook is unset or ``new_L`` is not larger than the current ``L``.
+        """
+        chg = self._lead_time_change
+        if chg is None:
+            return
+        at_t, new_L = int(chg[0]), int(chg[1])
+        if self.t < at_t or new_L <= self.L:
+            return
+        contents = list(self.pipeline)
+        contents += [0] * (new_L - len(contents))
+        self.L = new_L
+        self.pipeline = deque(contents, maxlen=new_L)
+
     def _obs(self) -> Observation:
         return Observation(
             on_hand=int(self.on_hand),
@@ -100,6 +145,7 @@ class InventorySim:
     # ------------------------------------------------------------------ #
     def step(self, order_qty: int):
         c = self.cfg
+        self._maybe_apply_lead_time_change()
         pipeline_before = self._pipeline_total()
 
         # Enforced capacity clamp (coded, NOT learned): keep the inventory
