@@ -105,6 +105,26 @@
       "holding_cost_std": 0.8500317641123789,
       "stockout_cost_mean": 104.104,
       "stockout_cost_std": 3.0278282646147536
+    },
+    "PPO": {
+      "profit_mean": 1537.5230000000001,
+      "profit_std": 7.6102073559134915,
+      "service_mean": 0.9597004607018416,
+      "service_std": 0.0009596845841603398,
+      "stockout_freq_mean": 0.1119423076923077,
+      "stockout_freq_std": 0.001636763294688709,
+      "mean_on_hand_mean": 9.376000000000001,
+      "mean_on_hand_std": 0.03223581748605295,
+      "order_freq_mean": 0.48567307692307693,
+      "order_freq_std": 0.0007322858755638493,
+      "revenue_mean": 4983.36,
+      "revenue_std": 2.7519811045861853,
+      "order_cost_mean": 2789.165,
+      "order_cost_std": 3.2534059076605195,
+      "holding_cost_mean": 487.552,
+      "holding_cost_std": 1.6762625092747163,
+      "stockout_cost_mean": 169.12,
+      "stockout_cost_std": 4.195235392680603
     }
   },
   "edge_episodes": {
@@ -152,6 +172,17 @@
         "order_cost": 3525.0,
         "holding_cost": 346.0,
         "stockout_cost": 1016.0
+      },
+      "PPO": {
+        "profit": 602.0,
+        "service": 0.7465753424657534,
+        "stockout_freq": 0.3269230769230769,
+        "mean_on_hand": 6.6923076923076925,
+        "order_freq": 0.5192307692307693,
+        "revenue": 5450.0,
+        "order_cost": 3020.0,
+        "holding_cost": 348.0,
+        "stockout_cost": 1480.0
       }
     },
     "demand_drought": {
@@ -198,6 +229,17 @@
         "order_cost": 2745.0,
         "holding_cost": 604.0,
         "stockout_cost": 64.0
+      },
+      "PPO": {
+        "profit": 1170.0,
+        "service": 0.9571734475374732,
+        "stockout_freq": 0.1346153846153846,
+        "mean_on_hand": 11.25,
+        "order_freq": 0.4423076923076923,
+        "revenue": 4470.0,
+        "order_cost": 2555.0,
+        "holding_cost": 585.0,
+        "stockout_cost": 160.0
       }
     },
     "high_holding": {
@@ -244,6 +286,17 @@
         "order_cost": 3160.0,
         "holding_cost": 2330.0,
         "stockout_cost": 64.0
+      },
+      "PPO": {
+        "profit": -169.0,
+        "service": 0.9584837545126353,
+        "stockout_freq": 0.11538461538461539,
+        "mean_on_hand": 8.846153846153847,
+        "order_freq": 0.5192307692307693,
+        "revenue": 5310.0,
+        "order_cost": 2995.0,
+        "holding_cost": 2300.0,
+        "stockout_cost": 184.0
       }
     },
     "high_stockout": {
@@ -290,6 +343,17 @@
         "order_cost": 3160.0,
         "holding_cost": 466.0,
         "stockout_cost": 192.0
+      },
+      "PPO": {
+        "profit": 1303.0,
+        "service": 0.9584837545126353,
+        "stockout_freq": 0.11538461538461539,
+        "mean_on_hand": 8.846153846153847,
+        "order_freq": 0.5192307692307693,
+        "revenue": 5310.0,
+        "order_cost": 2995.0,
+        "holding_cost": 460.0,
+        "stockout_cost": 552.0
       }
     },
     "lead_time_shock": {
@@ -336,6 +400,17 @@
         "order_cost": 2940.0,
         "holding_cost": 331.0,
         "stockout_cost": 392.0
+      },
+      "PPO": {
+        "profit": 1186.0,
+        "service": 0.8664259927797834,
+        "stockout_freq": 0.3076923076923077,
+        "mean_on_hand": 6.384615384615385,
+        "order_freq": 0.46153846153846156,
+        "revenue": 4800.0,
+        "order_cost": 2690.0,
+        "holding_cost": 332.0,
+        "stockout_cost": 592.0
       }
     }
   },

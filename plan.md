@@ -28,17 +28,11 @@ The agent is the policy **plus** the framing, the baseline it must beat, the enf
 envelope, the evaluation that proves it, and the deploy/shadow/reject call.
 
 ### 0.2 What to do next
-➡️ **Start Milestone M5 (PPO stretch + saved artifact)** in §13/§5. Build
-`src/inventory_rl/gym_env.py` (`InventoryGymEnv(gymnasium.Env)` wrapping the *same* `InventorySim`:
-`action_space=Discrete(9)` index→menu, `observation_space=Box(-1,1,(4,))` =
-`[on_hand/I_max, pipeline/Q_max, sin(2πt/H), cos(2πt/H)]`, gymnasium 5-tuple step) and
-`src/inventory_rl/ppo.py` (SB3 PPO with the §5 hyperparameters → saves `artifacts/ppo_inventory.zip`
-+ `artifacts/ppo_train_log.csv`; a `load_ppo_policy(path, cfg)` returning a wrapper with the uniform
-`act(obs)->order_qty` interface; **CLI flag `--skip-ppo-train` reloads the saved artifact**). The M4
-harness **already auto-adds PPO** to the policy set/plots once `artifacts/ppo_inventory.zip` exists
-(`evaluate.build_policies` imports `inventory_rl.ppo.load_ppo_policy` lazily) — so after training,
-re-run `python -m inventory_rl.evaluate` + `python -m inventory_rl.plots` to refresh metrics/figures
-with the PPO bar. Budget 3–6 min CPU; commit the saved artifact so the grader needn't retrain.
+➡️ **Start Milestone M6 (Failure analysis — experiments + writeup)** in §11/§13. The §6.4
+`b/h` reward sweep + `reward_tradeoff.png` (reward-hacking trade-off), the instability + overfit
+ablations, and the enforced-clamp safety test must back the §11 table with results — every failure
+mode *demonstrated*, not just asserted. (M0–M5 are all ✅; the headline Q-learning and the PPO
+stretch + saved artifact are done — see the done-notes below.)
 
 > **M4 done (evaluation harness + 4 plots).** `evaluate.py` = §6.1 metrics (profit, service,
 > stockout-freq, mean on-hand, order-freq, reward decomposition) reported mean±std across the
@@ -76,6 +70,39 @@ with the PPO bar. Budget 3–6 min CPU; commit the saved artifact so the grader 
 >      headroom idea). The ~4% Q-vs-exact gap **is** the documented §2.1 discretization-aliasing cost
 >      — a "correct RL concepts" talking point, not a defect.
 > Keep the existing `SSPolicy`/`tune_ss` API; add the `binned` option without breaking M2 tests.
+
+> **M5 done (PPO stretch + saved artifact).** `gym_env.py` = `InventoryGymEnv(gymnasium.Env)`
+> wrapping the *same* `InventorySim` (one env, two front-ends → fair comparison): `Discrete(9)`
+> action index → `cfg.action_menu` quantity, `Box(-1,1,(4,))` observation
+> `[on_hand/I_max, pipeline/Q_max, sin/cos(2πt/H)]` (§2.1), gymnasium 5-tuple API with
+> finite-horizon **truncation** (`truncated=True, terminated=False` at `H` — the gym-correct
+> time-limit convention so SB3 bootstraps the final state). `ppo.py` = SB3 PPO trained with the
+> **locked §2.7 hyperparameters** (`MlpPolicy`, `net_arch=[64,64]`, lr 3e-4, n_steps 2048, batch 64,
+> n_epochs 10, γ 0.99, gae_λ 0.95, clip 0.2, ent_coef 0, **300 000 timesteps**, seed `train_seeds[0]=0`,
+> `Monitor` + `set_random_seed`). Saves the **artifact** `artifacts/ppo_inventory.zip` +
+> `artifacts/ppo_train_log.csv` (normalized per-episode Monitor returns; the raw `.monitor.csv` is
+> cleaned up so one tidy log is committed). `load_ppo_policy()` → `PPOPolicy` with the uniform
+> `act(obs)->order_qty` interface (`.name="PPO"`); `evaluate.build_policies` picks it up
+> automatically once the artifact exists, so re-running `evaluate` + `plots` added the PPO bar with
+> zero wiring. CLI `python -m inventory_rl.ppo --skip-ppo-train` **reloads the saved artifact**
+> (no retrain) and prints a held-out check — satisfies the instructions.md "saved run artifact so the
+> grader does not have to retrain" requirement.
+>
+> **TRAINING WALL-CLOCK: ~44 s** (0.73 min CPU) for the full 300 000 timesteps — *well* under the
+> 3–6 min estimate and the 10–15 min project budget (≈6 800 fps; `ep_rew_mean` ≈ 1470 at convergence).
+>
+> **HELD-OUT RESULT (5 eval seeds × 200 ep, mean profit / service):** Random **540 / .98** · binned
+> (s,S) **1461 / .985** · Q-learning **1432 / .954** · exact (s,S) **1495 / .975** · **PPO 1538 / .960**.
+> **PPO is the top performer** — it beats the headline Q-learning (+106), the apples-to-apples binned
+> (s,S) (+77), and even edges past the exact-state (s,S) **headroom** line (+43). The honest read
+> (cf. the M3 framing — the rubric rewards correct concepts + honest evaluation, PPO is *not required*
+> to win): PPO's **continuous, phase-aware observation** (`sin/cos(2πt/H)`) lets the net exploit the
+> seasonal signal the tabular Q-table discretizes away — exactly the documented §2.1/§5 fair contrast.
+> So the stretch happens to win here, and we report it straight. **Tests:** `tests/test_gym_env.py`
+> (spaces/Box-containment, 5-tuple + horizon truncation, action→menu mapping, wrapped-dynamics-match-
+> `InventorySim` for a fixed action+seed, `gymnasium env_checker`) + `tests/test_ppo.py` (encoding,
+> tiny 2 000-step train→save→load→act round-trip; full 300k train marked `slow`). **47 non-slow tests
+> green in ~10 s** (was 39; +8 non-slow). **No decision/blocker** — everything ran to the locked spec.
 
 > **M3 done (tabular Q-learning — headline).** `q_learning.py` = `QLearningPolicy` (greedy
 > `act(obs)->order_qty`, ε=0, deterministic argmax; `save`/`load` round-trip via `np.save`/`np.load`),
@@ -142,7 +169,7 @@ with the PPO bar. Budget 3–6 min CPU; commit the saved artifact so the grader 
 | M2 | Baselines: random + tuned (s,S) | ✅ done |
 | M3 | **Tabular Q-learning (headline)** | ✅ done |
 | M4 | Evaluation harness + 4 plots | ✅ done |
-| M5 | PPO stretch + **saved artifact** | ⬜ not started |
+| M5 | PPO stretch + **saved artifact** | ✅ done |
 | M6 | Failure analysis (experiments + writeup) | ⬜ not started |
 | M7 | README + LaTeX→PDF business memo | ⬜ not started |
 
