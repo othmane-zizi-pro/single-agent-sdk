@@ -1,4 +1,4 @@
-"""Tests for the PPO stretch agent (plan.md §5, M5 DoD §13).
+"""Tests for the PPO stretch agent (plan.md §5).
 
 The full 300k-timestep training is OUT of the default run (compute budget). Here
 we do a tiny train -> save -> load -> act round-trip (``total_timesteps=2000``)

@@ -1,4 +1,4 @@
-# Failure analysis (plan.md §11, M6) — backed by results
+# Failure analysis (plan.md §11) — backed by results
 
 Every failure mode below is **demonstrated with numbers**, not asserted [SU §8.1.1]. Machine-readable evidence: `results/failure_analysis.json`. Concept grounding: reward optimized "relentlessly, literally, forever" [DRL 147]; safety **enforced, not learned** [DRL 153]; PPO trust region [SU §16]; ≥3-seed variance + honest held-out gap [SU §10.4] ([[reinforcement-learning]], [[evals]], [[guardrails]]).
 
@@ -9,7 +9,7 @@ Every failure mode below is **demonstrated with numbers**, not asserted [SU §8.
 | **Instability** | large/constant α or γ=1.0 → greedy argmax never settles | converged held-out profit=1419 vs worst constant-α=963 (**drop 457**); per-seed bands reported (≥3 seeds) | small α₀ + Robbins–Monro decay; PPO clipped surrogate / trust region [SU §16]; seeds expose variance |
 | **Overfitting** | policy fit to one regime fails under a shift | Q-learning train=1449 vs held-out=1439 (**gap 10**); worst regime edge = `high_stockout` (Q−binned(s,S) profit -328) | evaluate on disjoint seeds + shifted regimes; report the gap honestly [SU §10.4] |
 
-## Three-way decision split (also in the M7 memo) [[autonomy-and-risk]]
+## Three-way decision split (also in the business memo) [[autonomy-and-risk]]
 - **Policy decides:** the order quantity each period (what Q-learning / PPO learns).
 - **Code decides (enforced):** capacity cap, non-negativity — boundaries the policy "may optimize within but may not discover by running into the wall" [DRL 153].
 - **Human decides:** deploy / shadow / reject, and sign-off on orders above a threshold.

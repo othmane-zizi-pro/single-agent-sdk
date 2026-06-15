@@ -1,4 +1,4 @@
-"""Tests for the M6 failure analysis (plan.md §11, M6 DoD §13).
+"""Tests for the failure analysis (plan.md §11).
 
 Each of the four `instructions.md` failure modes is *demonstrated with results*,
 not asserted — these tests check that the demonstrations actually produce the

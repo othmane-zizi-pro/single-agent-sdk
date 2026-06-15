@@ -12,8 +12,8 @@
 \setlength{\parskip}{3pt}
 \pagestyle{plain}
 
-\title{\vspace{-2.5em}\textbf{Business Memo: Should We Deploy the Learned Inventory
-Replenishment Agent?}}
+\title{\vspace{-2.5em}\textbf{Business Memo: Deploy, Shadow, or Reject the Learned
+Inventory Replenishment Agent?}}
 \author{Othmane Zizi (261255341)}
 \date{MGSC-697-075 --- Adv.\ Topics in Management Science 3 \quad\textbar\quad 2026-06-14}
 
@@ -23,16 +23,16 @@ Replenishment Agent?}}
 
 \section*{1.\quad The decision}
 
-We trained a reinforcement-learning agent to set weekly replenishment orders for a
+I trained a reinforcement-learning agent to set weekly replenishment orders for a
 single-product store under uncertain, seasonal demand. The question for the business is not
 ``does it work in a notebook?'' but \textbf{should it touch live ordering --- deploy, shadow,
-or reject?} Our recommendation: \textbf{shadow first, then promote in stages}, never flip it
+or reject?} My recommendation: \textbf{shadow first, then promote in stages}, never flip it
 straight to autonomous. The evidence supports the policy's economics; it does not yet support
 unsupervised control of real purchase orders.
 
 \section*{2.\quad The evidence}
 
-We evaluated four policies on \textbf{5 held-out demand seeds (disjoint from training)}, 200
+I evaluated four policies on \textbf{5 held-out demand seeds (disjoint from training)}, 200
 episodes each, and report the mean episodic profit with the across-seed standard deviation. The
 tuned $(s,S)$ rule --- the classic inventory-control baseline, tuned as hard as the agent --- is
 the bar to beat.
@@ -70,12 +70,12 @@ deployed agent will meet.
 \textbf{Reward-hacking risk is real and measurable.} Sweeping the stockout-to-holding ratio
 $b/h$, the policy buys near-perfect service by \emph{hoarding} (service $0.92\!\to\!0.98$, mean
 on-hand $6.1\!\to\!10.1$ as $b/h$ rises $0.25\!\to\!16$), and \emph{starves} stock when holding
-dominates. It optimizes the reward we wrote, not the outcome we meant --- so reward weights must
+dominates. It optimizes the reward I wrote, not the outcome I meant --- so reward weights must
 track \emph{real} costs and the trade-off must be monitored.
 
 \section*{3.\quad Recommendation: shadow $\rightarrow$ staged rollout}
 
-Autonomy should rise only as evidence rises. We propose the standard ladder:
+Autonomy should rise only as evidence rises. I propose the standard ladder:
 
 \begin{itemize}
   \item \textbf{Offline (done).} Reproducible evaluation on held-out seeds + edge episodes (this memo).

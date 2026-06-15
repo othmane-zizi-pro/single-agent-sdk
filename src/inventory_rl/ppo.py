@@ -15,7 +15,7 @@ This module:
   ``artifacts/ppo_train_log.csv``) so the grader never has to retrain
   (instructions.md compute limit), and
 * exposes :func:`load_ppo_policy`, a thin wrapper with the uniform
-  ``act(obs) -> order_qty`` interface so the M4 evaluation harness treats PPO
+  ``act(obs) -> order_qty`` interface so the evaluation harness treats PPO
   identically to the baselines and Q-learning (``evaluate.build_policies`` imports
   it lazily once the artifact exists).
 
@@ -169,7 +169,7 @@ class PPOPolicy:
     Wraps a loaded SB3 model: encodes the raw :class:`Observation` into the §2.1
     4-vector, predicts the action index deterministically, and maps it to an order
     quantity from ``cfg.action_menu`` — the same ``act(obs) -> order_qty`` interface
-    the baselines and Q-learning expose, so the M4 harness treats PPO identically.
+    the baselines and Q-learning expose, so the harness treats PPO identically.
     """
 
     def __init__(self, model, cfg: Config = DEFAULT_CONFIG) -> None:

@@ -5,12 +5,10 @@ by sampling transitions under an ε-greedy *behavior* policy while bootstrapping
 toward the *greedy* target (``max_a' Q[s', a']``) — hence "off-policy". At test
 time we act greedily.
 
-Built strictly to the locked spec (plan.md §4 / §2.7), plus three standard
-tabular-control techniques that are necessary for the greedy policy to actually
-converge on this delayed-reward, fixed-order-cost MDP. These live inside the
-investigation scope the M3 task allows (binning / terminal handling / greedy
-extraction / exploration) and keep every *headline* hyperparameter (α₀, ε
-schedule, γ, q_episodes) at its plan default:
+Built to the spec (plan.md §4 / §2.7), plus three standard tabular-control
+techniques layered on the base update so the greedy policy converges on this
+delayed-reward, fixed-order-cost MDP, while keeping every headline hyperparameter
+(α₀, ε schedule, γ, q_episodes) at its design default (plan.md §4 / §2.7):
 
   * **Q-table** — ``numpy`` array of shape ``(11, 9, 9)`` =
     ``(on_hand_bin, pipeline_bin, action)`` (``discretize.qtable_shape``),
@@ -67,14 +65,14 @@ from .discretize import (
 )
 from .env import InventorySim, Observation
 
-#: Default on-disk locations for the M3 artifacts (plan.md §4, §8).
+#: Default on-disk locations for the training artifacts (plan.md §4, §8).
 ARTIFACTS_DIR = Path("artifacts")
 QTABLE_PATH = ARTIFACTS_DIR / "qtable.npy"
 TRAIN_LOG_PATH = ARTIFACTS_DIR / "qlearn_train_log.csv"
 
 #: Columns written to the per-episode training log (one row per episode per seed).
 #: ``return`` is the *undiscounted* episodic profit (the headline objective, §6.1);
-#: the rolling mean ± std band over seeds is computed at plot time (M4, §7).
+#: the rolling mean ± std band over seeds is computed at plot time (§7).
 TRAIN_LOG_COLUMNS = ("seed", "episode", "return", "epsilon")
 
 
@@ -220,7 +218,7 @@ def _greedy_score(table: np.ndarray, cfg: Config, seeds, episodes_per_seed: int)
 
 
 # --------------------------------------------------------------------------- #
-# Multi-seed training entrypoint (the M3 driver).
+# Multi-seed training entrypoint (the training driver).
 # --------------------------------------------------------------------------- #
 def train(
     cfg: Config = DEFAULT_CONFIG,
@@ -303,7 +301,7 @@ class QLearningPolicy:
     """Greedy policy over a learned Q-table (ε = 0).
 
     Exposes the same ``act(obs) -> order_qty`` contract as the baselines so the
-    M4 evaluation harness treats it identically. Action selection is fully
+    evaluation harness treats it identically. Action selection is fully
     deterministic (lowest-index tie-break), independent of any RNG.
     """
 

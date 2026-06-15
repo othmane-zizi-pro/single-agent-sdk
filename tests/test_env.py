@@ -1,4 +1,4 @@
-"""Unit tests for InventorySim (plan.md M1 DoD §13).
+"""Unit tests for InventorySim (plan.md §2).
 
 Covers: reward formula vs a hand-computed example, the enforced capacity clamp
 (never exceeds I_max), lost-sales (unmet not carried), determinism (same seed ->
@@ -110,7 +110,7 @@ def test_capacity_clamp_never_exceeds_imax():
 
 
 def test_clamp_holds_for_every_action_at_full_stock():
-    """At/near full stock, every menu action must be clamped (DoD: clamp holds for *every* action)."""
+    """At/near full stock, every menu action must be clamped (clamp holds for *every* action)."""
     cfg = Config()
     for a in cfg.action_menu:
         sim = InventorySim(cfg, seed=0)

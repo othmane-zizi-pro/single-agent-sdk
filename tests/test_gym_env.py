@@ -1,4 +1,4 @@
-"""Tests for the Gymnasium wrapper (plan.md §5, M5 DoD §13).
+"""Tests for the Gymnasium wrapper (plan.md §5).
 
 Covers: observation is inside the Box and shape (4,); the action index maps to the
 right menu quantity; reset/step honor the Gymnasium 5-tuple contract; the wrapped

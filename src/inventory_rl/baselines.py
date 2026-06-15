@@ -16,7 +16,7 @@ With the default reward (newsvendor critical ratio ~0.93 over L+1=2 periods of
 Poisson(10)) the optimal order-up-to level is ``S* ~ 27`` (§2.3).
 
 Every policy exposes a uniform ``act(obs) -> order_qty`` interface (``obs`` is an
-:class:`~inventory_rl.env.Observation`) so the evaluation harness (M4) can treat
+:class:`~inventory_rl.env.Observation`) so the evaluation harness can treat
 baselines, Q-learning and PPO identically.
 
 The grid search uses a **vectorized, common-random-numbers** rollout (all (s,S)
@@ -67,14 +67,14 @@ class SSPolicy:
     enforced capacity clamp on top.
 
     ``binned`` (default ``False``) is the **information-matched** variant
-    (plan.md M3 framing block / §2.1): before applying the (s, S) rule the policy
+    (plan.md §2.1 / §3): before applying the (s, S) rule the policy
     sees ``on_hand``/``pipeline`` only through the *same* width-5 bins as the
     tabular Q-table — each value is quantized to its bin's representative
     ``bin_index * bin_width``. This makes the (s, S) baseline an apples-to-apples
     bar for Q-learning (both see the same coarse state), as opposed to the
     default exact-state policy which observes finer information than the agent and
     serves as the faint "headroom / soft upper-bound" reference. ``binned=False``
-    by default so existing M2 behaviour and tests are unchanged.
+    by default so the existing baseline behaviour and tests are unchanged.
     """
 
     def __init__(
@@ -112,7 +112,7 @@ class SSPolicy:
 
 
 # --------------------------------------------------------------------------- #
-# Generic rollout against the real simulator (reused by the M4 harness).
+# Generic rollout against the real simulator (reused by the evaluation harness).
 # --------------------------------------------------------------------------- #
 def rollout_profits(
     policy,
@@ -184,7 +184,7 @@ def ss_profits_vectorized(
     default lead time L=1 (the only regime used for tuning). Verified against the
     real :class:`InventorySim` in the tests. With ``binned=True`` the inventory
     position is quantized to width-5 bin representatives before the (s,S) rule —
-    the information-matched variant (plan.md M3 framing block).
+    the information-matched variant (plan.md §2.1 / §3).
     """
     if cfg.lead_time != 1:
         raise ValueError("vectorized (s,S) rollout assumes lead_time == 1")
@@ -258,7 +258,7 @@ def tune_ss(
     s ranges over {0..I_max}, S over {s..I_max} (§3). Common random numbers make
     every pair see the same demand, so the ranking is low-variance and the search
     runs in well under a second. ``binned=True`` tunes the information-matched
-    variant that sees only the width-5 bins (plan.md M3 framing block).
+    variant that sees only the width-5 bins (plan.md §3).
     """
     seeds = tuple(seeds) if seeds is not None else cfg.train_seeds
     demand = _demand_matrix(cfg, seeds, episodes_per_seed)

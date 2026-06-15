@@ -1,4 +1,4 @@
-"""Unit tests for the baselines + (s, S) tuning (plan.md M2 DoD §13).
+"""Unit tests for the baselines + (s, S) tuning (plan.md §3).
 
 Covers: RandomPolicy stays on the menu; SSPolicy order logic + menu snapping;
 the vectorized tuning rollout matches the real InventorySim bit-for-bit; and the

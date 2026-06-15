@@ -1,4 +1,4 @@
-"""Unit tests for the tabular Q-learning agent (plan.md M3 DoD §13, §4).
+"""Unit tests for the tabular Q-learning agent (plan.md §4).
 
 Covers:
   * greedy ``act()`` always returns a value on the action menu;
@@ -13,18 +13,18 @@ at the plan-default budget (≈16 s for 3 seeds × 20 000 episodes — well with
 ≤60 s test budget). All other tests use a tiny budget so the file is fast by
 default.
 
-ON THE ACCEPTANCE BAR (honest reporting, per the M3 task):
+ON THE ACCEPTANCE BAR (honest reporting):
 A tuned (s,S) policy observes *exact integer* inventory, whereas the tabular agent
-observes only width-5 bins (plan.md §2.1). That discretization is a deliberate,
-documented function-approximation cost. We verified the (11×9×9) representation is
-*capable* of beating the baseline (a coordinate-ascent-optimised greedy table over
-the same bins scores ~1505 held-out vs the exact (s,S)'s ~1495), but sampled
-ε-greedy TD converges to a base-stock-shaped greedy policy capped near the binned
-optimum (~1461) — it reaches ~96% of the exact (s,S) (~1432) and beats random
-~2.6×. The bar below therefore asserts the agent (a) beats random by a wide margin
-and (b) lands within a small tolerance of the *non-handicapped* tuned (s,S). This
-is the honest, apples-aware comparison the assignment asks for; the M7 memo /
-README report all three raw profits and frame the gap as the §2.1 aliasing cost.
+observes only width-5 bins (plan.md §2.1) — a deliberate, documented
+function-approximation cost. The (11×9×9) representation is *capable* of beating the
+baseline (a coordinate-ascent-optimised greedy table over the same bins scores ~1505
+held-out vs the exact (s,S)'s ~1495), but sampled ε-greedy TD converges to a
+base-stock-shaped greedy policy capped near the binned optimum (~1461) — it reaches
+~96% of the exact (s,S) (~1432) and beats random ~2.6×. The bar below therefore
+asserts the agent (a) beats random by a wide margin and (b) lands within a small
+tolerance of the *non-handicapped* tuned (s,S). This is the honest, apples-aware
+comparison the assignment asks for; the business memo / README report all three raw
+profits and frame the gap as the §2.1 aliasing cost.
 """
 
 from __future__ import annotations
@@ -160,7 +160,7 @@ def test_separate_action_rng_preserves_demand_stream():
 
 # --------------------------------------------------------------------------- #
 # Headline acceptance: greedy Q-learning is competitive with tuned (s,S) on
-# held-out demand and beats random by a wide margin (plan.md M3 DoD).
+# held-out demand and beats random by a wide margin (plan.md §4).
 # --------------------------------------------------------------------------- #
 @pytest.mark.slow
 def test_qlearning_competitive_with_tuned_ss_and_beats_random():

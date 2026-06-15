@@ -199,7 +199,7 @@ def plot_trajectory(policies: dict, cfg: Config = DEFAULT_CONFIG, seed: int = 10
 
 
 # --------------------------------------------------------------------------- #
-# 5. (optional, §7 #6) Reward-hacking trade-off as b/h varies — the M6 figure.
+# 5. (optional, §7 #6) Reward-hacking trade-off as b/h varies — the failure-analysis figure.
 # --------------------------------------------------------------------------- #
 def plot_reward_tradeoff(bh_sweep: dict | None = None, cfg: Config = DEFAULT_CONFIG,
                          out: Path | None = None) -> Path:

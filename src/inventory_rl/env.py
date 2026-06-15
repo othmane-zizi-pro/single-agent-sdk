@@ -7,7 +7,7 @@ may optimize within but cannot learn its way around.
 
 No Gymnasium / Stable-Baselines3 import lives here: the tabular Q-learning path
 must stay dependency-light (plan.md §8 module contract — ``env.py`` depends only
-on ``config.py``). ``gym_env.py`` (M5) wraps this same class for PPO so both
+on ``config.py``). ``gym_env.py`` wraps this same class for PPO so both
 agents see identical dynamics.
 """
 
@@ -55,8 +55,8 @@ class InventorySim:
         """Construct the simulator.
 
         ``demand_multiplier`` and ``lead_time_change`` are **optional, default-off
-        hooks** used only by the M4 edge episodes (plan.md §6.3). When both are
-        ``None`` the dynamics are byte-for-byte the plan.md §2.4 default — every M1
+        hooks** used only by the edge episodes (plan.md §6.3). When both are
+        ``None`` the dynamics are the plan.md §2.4 default — every environment
         test exercises this default path, so it must stay unchanged.
 
         * ``demand_multiplier`` — either a scalar or a callable ``t -> float`` that

@@ -38,7 +38,7 @@ def cmd_tune(args: argparse.Namespace) -> None:
     )
     print(
         f"[tune] binned (s,S)=({binned.s},{binned.S}) "
-        f"mean train profit={binned.mean_profit:.1f}  (information-matched, M3 framing)"
+        f"mean train profit={binned.mean_profit:.1f}  (information-matched baseline)"
     )
 
 
@@ -162,7 +162,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_eval = sub.add_parser("evaluate", help="full §6 evaluation -> results/")
     p_eval.add_argument("--no-ablations", action="store_true", help="skip the §6.4 ablations")
     p_eval.add_argument(
-        "--no-failure-analysis", action="store_true", help="skip the §11/M6 failure analysis"
+        "--no-failure-analysis", action="store_true", help="skip the §11 failure analysis"
     )
     p_eval.set_defaults(func=cmd_evaluate)
 
@@ -184,7 +184,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_all.add_argument("--no-ablations", action="store_true", help="skip the §6.4 ablations")
     p_all.add_argument(
-        "--no-failure-analysis", action="store_true", help="skip the §11/M6 failure analysis"
+        "--no-failure-analysis", action="store_true", help="skip the §11 failure analysis"
     )
     p_all.set_defaults(func=cmd_all)
 

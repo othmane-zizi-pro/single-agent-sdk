@@ -6,10 +6,10 @@ the §6.1 metrics over the held-out ``eval_seeds`` (§6.2), behaviour on the fiv
 ``results/metrics.json`` (+ supporting CSVs) so the grader can inspect everything
 without re-running.
 
-Policy set follows the **user-confirmed M3 framing** (plan.md ★ block): four
+Policy set follows the evaluation framing (plan.md §3 / §6): four
 reference points — Random (lower bound), the information-matched **binned (s,S)**
 (apples-to-apples bar), **Q-learning** (the headline agent), and the exact-state
-**tuned (s,S)** as a faint headroom / soft-upper-bound. PPO (M5) slots in
+**tuned (s,S)** as a faint headroom / soft-upper-bound. PPO slots in
 automatically once ``artifacts/ppo_inventory.zip`` exists.
 """
 
@@ -111,7 +111,7 @@ def build_policies(cfg: Config = DEFAULT_CONFIG, qtable_path=QTABLE_PATH) -> dic
             from .ppo import load_ppo_policy
 
             policies["PPO"] = load_ppo_policy(PPO_PATH, cfg)
-        except Exception as exc:  # pragma: no cover - PPO arrives in M5
+        except Exception as exc:  # pragma: no cover - PPO loaded only when its artifact exists
             print(f"[evaluate] PPO artifact present but not loadable yet: {exc}")
     return policies
 
@@ -179,12 +179,12 @@ def run_ablations(cfg: Config = DEFAULT_CONFIG, seed: int = 0,
     """Produce the §6.4 ablation tables (Q-learning + the reward-weight sweep).
 
     Reduced to 1 seed and ``ablation_episodes`` (< the {q_episodes}=20k default) to
-    respect the M4 runtime budget — reported here, NOT silently capped.
+    respect the runtime budget — reported here, NOT silently capped.
     """
     if verbose:
         print(f"[ablations] 1 seed, {ablation_episodes} train ep "
               f"(vs {cfg.q_episodes} default), {eval_episodes} eval ep/seed "
-              "— reduced for the M4 runtime budget (no silent caps).")
+              "— reduced for the runtime budget (no silent caps).")
     out: dict = {}
 
     out["gamma"] = {g: _train_eval(replace(cfg, gamma=g), seed, ablation_episodes, eval_episodes)
@@ -214,7 +214,7 @@ def run_ablations(cfg: Config = DEFAULT_CONFIG, seed: int = 0,
 
 
 # --------------------------------------------------------------------------- #
-# M6 — failure analysis (§11): each of the four failure modes, demonstrated.
+# Failure analysis (§11): each of the four failure modes, demonstrated.
 # --------------------------------------------------------------------------- #
 def reward_bh_sweep(cfg: Config = DEFAULT_CONFIG, ratios=(0.25, 1, 4, 8, 16),
                     eval_episodes: int = 50) -> dict:
@@ -260,7 +260,7 @@ def run_instability_ablation(cfg: Config = DEFAULT_CONFIG, seed: int = 0,
     Each setting is trained on ``len(seeds)`` seeds (default the 3 ``train_seeds``)
     and reported as **mean ± std of held-out profit** — the "≥3 seeds expose
     variance" point [SU §10.4] [[evals]]. ``episodes`` is reduced from the 20k
-    default to respect the M6 < 3 min budget (reported, NOT silently capped).
+    default to respect the runtime budget (reported, NOT silently capped).
 
     PPO instability is handled by *citation* (we keep the committed stable
     artifact rather than retraining a high-LR variant): PPO's **clipped surrogate
@@ -272,7 +272,7 @@ def run_instability_ablation(cfg: Config = DEFAULT_CONFIG, seed: int = 0,
     if verbose:
         print(f"[instability] {len(seeds)} seeds x {episodes} train ep "
               f"(vs {cfg.q_episodes} default), {eval_episodes} eval ep/seed "
-              "— reduced for the M6 budget (no silent caps).")
+              "— reduced for the runtime budget (no silent caps).")
 
     def _profit_band(c: Config, alpha_decay: bool) -> dict:
         vals = []
@@ -412,7 +412,7 @@ def clamp_safety_check(cfg: Config = DEFAULT_CONFIG) -> dict:
 def run_failure_analysis(cfg: Config = DEFAULT_CONFIG, outdir: Path = RESULTS_DIR,
                          instability_episodes: int = 8_000,
                          verbose: bool = True) -> dict:
-    """Driver (§11 / M6): run all four failure-mode demonstrations and persist them.
+    """Driver (§11): run all four failure-mode demonstrations and persist them.
 
     Produces ``results/failure_analysis.json`` (machine-readable, per failure mode)
     and ``results/failure_analysis.md`` (the §11 table backed by the real numbers).
@@ -451,7 +451,7 @@ def _write_failure_md(fa: dict, path: Path) -> None:
     over = fa["overfitting"]["summary"]
 
     lines = [
-        "# Failure analysis (plan.md §11, M6) — backed by results",
+        "# Failure analysis (plan.md §11) — backed by results",
         "",
         "Every failure mode below is **demonstrated with numbers**, not asserted "
         "[SU §8.1.1]. Machine-readable evidence: `results/failure_analysis.json`. "
@@ -485,7 +485,7 @@ def _write_failure_md(fa: dict, path: Path) -> None:
         f"(Q−binned(s,S) profit {over['worst_regime_q_minus_ss']:.0f}) "
         f"| evaluate on disjoint seeds + shifted regimes; report the gap honestly [SU §10.4] |",
         "",
-        "## Three-way decision split (also in the M7 memo) [[autonomy-and-risk]]",
+        "## Three-way decision split (also in the business memo) [[autonomy-and-risk]]",
         "- **Policy decides:** the order quantity each period (what Q-learning / PPO learns).",
         "- **Code decides (enforced):** capacity cap, non-negativity — boundaries the policy "
         "\"may optimize within but may not discover by running into the wall\" [DRL 153].",
@@ -541,7 +541,7 @@ def run_full_evaluation(cfg: Config = DEFAULT_CONFIG, with_ablations: bool = Tru
                         outdir: Path = RESULTS_DIR) -> dict:
     """Full §6 evaluation -> results/metrics.json (+ CSVs). Returns the result dict.
 
-    With ``with_failure_analysis`` (default ``True``) also runs the M6 §11
+    With ``with_failure_analysis`` (default ``True``) also runs the §11
     failure-analysis experiments and writes ``results/failure_analysis.{json,md}``
     so the whole ``results/`` directory regenerates in one call.
     """

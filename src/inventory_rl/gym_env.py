@@ -1,6 +1,6 @@
 """Gymnasium wrapper around the framework-free :class:`InventorySim` (plan.md §5).
 
-PPO (the M5 stretch) needs a Gymnasium ``Env``; the tabular Q-learning headline
+PPO needs a Gymnasium ``Env``; the tabular Q-learning headline
 needs none. To keep the comparison honest we expose **one set of dynamics behind
 two front-ends**: ``InventoryGymEnv`` wraps the *same* :class:`InventorySim` the
 tabular path uses, so any difference between Q-learning and PPO is the *agent*,

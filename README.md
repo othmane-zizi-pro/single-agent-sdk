@@ -9,10 +9,9 @@ Q-learning** (off-policy TD control); the stretch agent is **PPO** (on-policy po
 optimization) via Gymnasium + Stable-Baselines3, shipped with a **saved run artifact** so the
 grader never has to retrain. Both arms of the model-free fork are covered `[SU §8.1.2]`.
 
-The guiding thesis (course context graph, `llm-wiki-agentic-ai/synthesis/overview.md`):
-**the MDP design beats the algorithm.** The "agent" here is the policy *plus* the problem
-framing, the honest baseline it must beat, the enforced safety envelope, the evaluation that
-proves it, and the deploy/shadow/reject call. The full build spec lives in
+The guiding thesis: **the MDP design beats the algorithm.** The "agent" here is the policy
+*plus* the problem framing, the honest baseline it must beat, the enforced safety envelope, the
+evaluation that proves it, and the deploy/shadow/reject call. The full design spec lives in
 [`plan.md`](plan.md); this README is the reader-facing summary with the real numbers.
 
 ---
@@ -31,9 +30,9 @@ Read this honestly (the rubric rewards correct concepts + honest evaluation, **n
 win): Q-learning beats random **2.65×** and reaches **95.8%** of the exact tuned (s,S) — it
 essentially matches the *information-matched* binned (s,S), the only fair bar, since both see
 the same width-5 state bins. The residual ~4% gap to the exact (s,S) **is** the discretization-
-aliasing cost we deliberately accepted (§2.1 of the plan) — a *correct-RL-concepts* talking
+aliasing cost I deliberately accepted (§2.1 of the plan) — a *correct-RL-concepts* talking
 point, not a defect. PPO, whose continuous phase-aware observation lets it exploit the seasonal
-signal the tabular table discretizes away, happens to be the top performer here; we report it
+signal the tabular table discretizes away, happens to be the top performer here; I report it
 straight. Numbers are read from [`results/metrics.json`](results/metrics.json).
 
 ---
@@ -92,7 +91,7 @@ Two baselines so the learned agent's win is honest:
    exhaustive grid search over `s, S ∈ {0..I_max}` on the *training* seeds (common-random-numbers,
    < 1 s). Result: **exact (s,S) = (22, 33)**, profit ≈ 1495 — beating random by ~960.
 
-   We report **two** (s,S) variants so the comparison to the binned agent is fair:
+   I report **two** (s,S) variants so the comparison to the binned agent is fair:
    - **Binned (s,S) = (20, 30)** — sees only the *same* width-5 bins as the Q-table
      (apples-to-apples; profit ≈ 1461). **This is the bar Q-learning is fairly compared to.**
    - **Exact (s,S) = (22, 33)** — sees finer (exact-integer) state; drawn as a faint
@@ -170,7 +169,7 @@ high-inventory-position cells are rarely visited (the coverage/aliasing story).
 One episode overlaying on-hand, order, demand, and stockouts over `t` for each policy — the
 behavioral comparison behind the average numbers.
 
-### Optional figures (from the failure analysis, M6)
+### Optional figures (from the failure analysis)
 
 ![Edge episodes](figures/edge_episodes.png)
 
@@ -185,13 +184,13 @@ starvation regime — the reward-hacking trade-off (below).
 
 ## Evaluation protocol `[[evals]]` `[SU §10.4]`
 
-We grade the **path, not just the score**:
+The evaluation targets the **path, not just the score**:
 
 - **Metrics** (per policy, per seed): mean episodic profit ± std, service level (fill rate),
   stockout frequency, mean end-of-period on-hand, order frequency, and a full reward
   decomposition (revenue / order / holding / stockout cost).
 - **Seeds.** Every policy is evaluated on **5 held-out eval seeds `(100..104)`, disjoint from the
-  training seeds**, 200 episodes each; we report **mean ± std across seeds** (`≥3, ideally 10+`).
+  training seeds**, 200 episodes each, reported as **mean ± std across seeds** (`≥3, ideally 10+`).
 - **Edge episodes** (deterministic, scripted, reported individually): demand spike (`λ×2.5`),
   demand drought (`λ×0.3`), high-holding (`h×5`), high-stockout (`b×3`), and a mid-episode
   lead-time shock (`L: 1→2`). These probe behavior, not average score.
@@ -280,9 +279,9 @@ tectonic report/report.tex           # -> report/report.pdf
 ## Repository layout
 
 ```
-single-agent-sdk/
+retail-inventory-rl/
 ├── README.md                 # this file
-├── plan.md                   # the full build spec (source of truth)
+├── plan.md                   # the full design specification
 ├── instructions.md           # the assignment + rubric
 ├── pyproject.toml · uv.lock  # uv-managed, pinned deps
 ├── src/inventory_rl/
@@ -308,10 +307,11 @@ single-agent-sdk/
 
 ## Concept grounding
 
-Citations point to the course context graph in `llm-wiki-agentic-ai/`: MDP / Bellman / value
-functions `[SU §7]` `[[reinforcement-learning]]`; algorithm taxonomy and PPO `[SU §8, §16]`; the
-rigor playbook (simplest first, ≥3 seeds, tune the baseline, measure everything)
-`[SU §10.4]` `[[evals]]` `[[tracing-and-evidence]]`; "MDP design beats the algorithm", reward
-optimized "relentlessly, literally, forever", "enforced, not learned" `[DRL 30–32, 147, 153]`
-`[[synthesis/overview]]`; the autonomy ladder and deploy/shadow/reject `[[autonomy-and-risk]]`
-`[Intro 94–96]` `[[human-approval]]`.
+Inline citations reference the course materials: `[SU §x]` = *Spinning Up in Deep RL*;
+`[DRL n]` = the deep-RL lecture notes; `[Intro n]` = the course introduction deck; `[[name]]` =
+a course concept note. They ground the key design choices: MDP / Bellman / value functions
+`[SU §7]` `[[reinforcement-learning]]`; algorithm taxonomy and PPO `[SU §8, §16]`; the rigor
+playbook (simplest first, ≥3 seeds, tune the baseline, measure everything) `[SU §10.4]`
+`[[evals]]` `[[tracing-and-evidence]]`; "MDP design beats the algorithm", reward optimized
+"relentlessly, literally, forever", and "enforced, not learned" `[DRL 30–32, 147, 153]`; and the
+autonomy ladder / deploy-shadow-reject framing `[Intro 94–96]` `[[autonomy-and-risk]]`.

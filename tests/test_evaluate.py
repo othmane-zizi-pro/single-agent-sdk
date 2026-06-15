@@ -1,4 +1,4 @@
-"""Tests for the M4 evaluation harness + plots (plan.md §6, §7, M4 DoD).
+"""Tests for the evaluation harness + plots (plan.md §6, §7).
 
 Covers: per-episode metric decomposition, the metric dict shape, the four
 reference policies, all five edge episodes, the information-matched binned (s,S),
@@ -65,7 +65,7 @@ def test_edge_episodes_all_five():
 
 
 def test_lead_time_shock_default_sim_unchanged():
-    """Edge hooks must not perturb the default sim (M1 invariant)."""
+    """Edge hooks must not perturb the default sim (default-dynamics invariant)."""
     cfg = Config()
     plain = InventorySim(cfg, seed=7)
     assert plain.L == 1
@@ -75,7 +75,7 @@ def test_lead_time_shock_default_sim_unchanged():
 
 
 # --------------------------------------------------------------------------- #
-# Information-matched binned (s,S) (M3 framing) + discretization scaling.
+# Information-matched binned (s,S) + discretization scaling.
 # --------------------------------------------------------------------------- #
 def test_binned_ss_quantizes_inventory_position():
     cfg = Config()
