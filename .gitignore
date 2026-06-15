@@ -21,3 +21,6 @@ report/*.toc
 
 # OS
 .DS_Store
+
+# local submission bundle (duplicate of the project, zipped for hand-in)
+submission/

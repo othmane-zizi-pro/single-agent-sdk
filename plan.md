@@ -392,7 +392,7 @@ Covers all four `instructions.md` modes; each is *demonstrated*, not just assert
 | **Instability** | Q-learning diverges with bad α/γ; on-policy PPO is sensitive to LR / clip-range | ablation with large α / γ=1.0; per-seed variance bands | small α=0.1; PPO's clipped surrogate keeps updates in a trust region `[SU §16]`; ≥5 seeds expose variance |
 | **Overfitting** | policy tuned to one demand regime fails under a shift | edge episodes (§6.3) + **held-out eval seeds**; report the generalization gap | evaluate on disjoint seeds and shifted regimes; report gap honestly |
 
-**The three-way decision split** `[SDK 137]` (also in the memo):
+**The three-way decision split** `[[autonomy-and-risk]]` (also in the memo):
 - **Policy decides:** the order quantity each period (what the Q-table / net learns).
 - **Code decides (enforced):** capacity cap, budget cap, non-negativity — boundaries the policy
   "may optimize within but may not discover by running into the wall" `[DRL 153]`.
